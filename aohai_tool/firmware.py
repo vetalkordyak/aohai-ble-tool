@@ -53,6 +53,13 @@ def inspect(path: str | Path) -> FirmwareInfo:
     length_ok = length == len(payload)
     crc_ok = length_ok and (zlib.crc32(payload) & 0xFFFFFFFF) == crc
     kind, version = "unknown", None
+    # Some vendor files are wrapped twice: the payload starts with a second, identical-format header.
+    if len(payload) > 20 and payload[:4] == b"\0\0\0\0" and payload[12:20] == b"\0" * 8:
+        ilen, icrc = struct.unpack(">II", payload[4:12])
+        if ilen == len(payload) - 20:
+            inner_ok = (zlib.crc32(payload[20:]) & 0xFFFFFFFF) == icrc
+            notes.append(f"double header: inner length OK, inner CRC32 {'OK' if inner_ok else 'BAD'}")
+            payload = payload[20:]
     if payload[:1] == b"\xe9":
         kind = "logger"
         m = re.search(rb"V\d+\.\d+\.\d+\.\d+", payload[:0x4000])

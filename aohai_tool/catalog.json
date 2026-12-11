@@ -12,6 +12,17 @@
       "sha256": "9fdc974cd0d3b9fa83da12c4deb3c0fb8258b19b00dbde46a17fe68753bccba2"
     },
     {
+      "kind": "arm",
+      "version": "ADBA03",
+      "models": [
+        "AO-6KSL-G3"
+      ],
+      "url": "https://eucos.aohaidigitalpower.com/49/UPG_ARM_ADBA03.bin",
+      "size": 1782132,
+      "sha256": "b3659193179725f1693b71f005c7931c7cce4b49a1d61cea65fcaffc35be9f34",
+      "note": "older release (2026-09); the file carries the 20-byte header twice"
+    },
+    {
       "kind": "dsp",
       "version": "DAAA17",
       "models": [
