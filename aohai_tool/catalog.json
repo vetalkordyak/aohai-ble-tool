@@ -1,0 +1,35 @@
+{
+  "_note": "Direct download links on the vendor CDN (Tencent COS). Files are not stored in this repo.",
+  "firmware": [
+    {
+      "kind": "arm",
+      "version": "ADBA04",
+      "models": [
+        "AO-6KSL-G3"
+      ],
+      "url": "https://eucos.aohaidigitalpower.com/430/UPG_ARM_ADBA04.bin",
+      "size": 1782112,
+      "sha256": "9fdc974cd0d3b9fa83da12c4deb3c0fb8258b19b00dbde46a17fe68753bccba2"
+    },
+    {
+      "kind": "dsp",
+      "version": "DAAA17",
+      "models": [
+        "AO-6KSL-G3"
+      ],
+      "url": "https://eucos.aohaidigitalpower.com/391/UPG_DSP_DAAA17.hex",
+      "size": 336830,
+      "sha256": "d939aab03f639aff16e61c74225ba1548b7dec23e7e4099cf16ed7a8724ac5d3"
+    },
+    {
+      "kind": "logger",
+      "version": "AA05_1012",
+      "models": [
+        "WF logger (ESP32-C3)"
+      ],
+      "url": "https://eucos.aohaidigitalpower.com/5512/AA05_1012.bin",
+      "size": 1172676,
+      "sha256": "5d2b748479f98e6b387d1af7fc276f58ca11f7797f2929256595335e2dddfd2c"
+    }
+  ]
+}

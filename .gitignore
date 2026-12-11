@@ -1,0 +1,7 @@
+firmware/*
+!firmware/README.md
+__pycache__/
+*.egg-info/
+.venv/
+dist/
+build/

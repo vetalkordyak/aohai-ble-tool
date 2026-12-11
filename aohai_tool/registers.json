@@ -1,0 +1,8507 @@
+{
+"_note": "Aohai AO-6KSL-G3 (ARM ADBA04) register map. Values outside the write limits are rejected by the inverter. See docs/PROTOCOL.md.",
+"holding": [
+{
+"addr": 0,
+"name": "inverter_on_off",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "onOff",
+"safety": "caution"
+},
+{
+"addr": 1,
+"name": "system_enable_bits",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 65520,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2,
+"name": "device_type",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": "deviceType",
+"safety": "ro"
+},
+{
+"addr": 3,
+"name": "modbus_address",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 254,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 4,
+"name": "reg_4",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5,
+"name": "inverter_serial[0..7]",
+"scale": 1,
+"unit": "ASCII",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6,
+"name": "reg_6",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 7,
+"name": "reg_7",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 8,
+"name": "reg_8",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 9,
+"name": "reg_9",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 10,
+"name": "reg_10",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 11,
+"name": "reg_11",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 12,
+"name": "reg_12",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 20,
+"name": "rs485_work_mode",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 3,
+"cloud_key": "rs485WorkMode",
+"safety": "caution"
+},
+{
+"addr": 21,
+"name": "time_year",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 13,
+"max": 99,
+"cloud_key": "sysTime",
+"safety": "safe"
+},
+{
+"addr": 22,
+"name": "time_month",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 12,
+"cloud_key": "sysTime",
+"safety": "safe"
+},
+{
+"addr": 23,
+"name": "time_day",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "sysTime",
+"safety": "safe"
+},
+{
+"addr": 24,
+"name": "time_hour",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 23,
+"cloud_key": "sysTime",
+"safety": "safe"
+},
+{
+"addr": 25,
+"name": "time_minute",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 59,
+"cloud_key": "sysTime",
+"safety": "safe"
+},
+{
+"addr": 26,
+"name": "time_second",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 59,
+"cloud_key": "sysTime",
+"safety": "safe"
+},
+{
+"addr": 27,
+"name": "time_weekday",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 6,
+"cloud_key": null,
+"safety": "safe"
+},
+{
+"addr": 28,
+"name": "hw_version_ascii",
+"scale": 1,
+"unit": "ASCII",
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 31,
+"name": "arm_version_name",
+"scale": 1,
+"unit": "ASCII",
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": "m3versionName",
+"safety": "ro"
+},
+{
+"addr": 33,
+"name": "arm_version_no",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": "m3versionNo",
+"safety": "ro"
+},
+{
+"addr": 34,
+"name": "dsp_version_name",
+"scale": 1,
+"unit": "ASCII",
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 36,
+"name": "dsp_version_no",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 37,
+"name": "dsp2_firmware_number",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 38,
+"name": "dsp1_test_version",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 40,
+"name": "arm_test_version",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 47,
+"name": "screen_language",
+"scale": 1,
+"unit": "0=EN 1=TR",
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "safe"
+},
+{
+"addr": 48,
+"name": "dsp_hardware_version",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 50,
+"name": "manufacturer_ascii",
+"scale": 1,
+"unit": "ASCII",
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 57,
+"name": "reg_57",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 58,
+"name": "protocol_version",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 59,
+"name": "reg_59",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 60,
+"name": "reg_60",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 61,
+"name": "reg_61",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 62,
+"name": "module1",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": "module1",
+"safety": "ro"
+},
+{
+"addr": 63,
+"name": "rated_power",
+"scale": 0.1,
+"unit": "W",
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": "maxInvPower",
+"safety": "ro"
+},
+{
+"addr": 65,
+"name": "service_command",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 165,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 66,
+"name": "upgrade_target",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 16,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 67,
+"name": "firmware_update_progress",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 69,
+"name": "safety_code",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 200,
+"cloud_key": "bsafetyId",
+"safety": "dangerous"
+},
+{
+"addr": 70,
+"name": "reg_70",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 72,
+"name": "reg_72",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 100,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 73,
+"name": "reg_73",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 74,
+"name": "active_power_rate",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 0,
+"max": 100,
+"cloud_key": "activePRate",
+"safety": "caution"
+},
+{
+"addr": 75,
+"name": "reactive_power_rate",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": -100,
+"max": 100,
+"cloud_key": "reactivePRate",
+"safety": "caution"
+},
+{
+"addr": 76,
+"name": "power_factor",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "powerfactor",
+"safety": "caution"
+},
+{
+"addr": 77,
+"name": "mppt_mode",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4,
+"cloud_key": "trakerModel",
+"safety": "caution"
+},
+{
+"addr": 78,
+"name": "reg_78",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 79,
+"name": "reg_79",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 80,
+"name": "island_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 81,
+"name": "vfrt_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "vfrtEn",
+"safety": "dangerous"
+},
+{
+"addr": 82,
+"name": "reg_82",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 83,
+"name": "reg_83",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 88,
+"name": "reg_88",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 89,
+"name": "anti_backflow_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2,
+"cloud_key": "localAntiBackflowEnable",
+"safety": "caution"
+},
+{
+"addr": 90,
+"name": "backflow_power_limit_r",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": -100,
+"max": 100,
+"cloud_key": "backflowMeterPowerLimitR",
+"safety": "caution"
+},
+{
+"addr": 91,
+"name": "backflow_power_limit_s",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": -100,
+"max": 100,
+"cloud_key": "backflowMeterPowerLimitS",
+"safety": "caution"
+},
+{
+"addr": 92,
+"name": "backflow_power_limit_t",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": -100,
+"max": 100,
+"cloud_key": "backflowMeterPowerLimitT",
+"safety": "caution"
+},
+{
+"addr": 93,
+"name": "backflow_host_no_response",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2,
+"cloud_key": "backflowHostNoResponseFlag",
+"safety": "caution"
+},
+{
+"addr": 94,
+"name": "backflow_fault_time",
+"scale": 1,
+"unit": "s",
+"rw": "RW",
+"min": 1,
+"max": 120,
+"cloud_key": "backflowFaultTime",
+"safety": "caution"
+},
+{
+"addr": 95,
+"name": "reg_95",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": -100,
+"max": 100,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 100,
+"name": "reg_100",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 85,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 101,
+"name": "grid_v_low",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "vaclowC",
+"safety": "dangerous"
+},
+{
+"addr": 102,
+"name": "grid_v_high",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "vachighC",
+"safety": "dangerous"
+},
+{
+"addr": 103,
+"name": "grid_f_low",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "faclowC",
+"safety": "dangerous"
+},
+{
+"addr": 104,
+"name": "grid_f_high",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "fachighC",
+"safety": "dangerous"
+},
+{
+"addr": 105,
+"name": "phase_type",
+"scale": 1,
+"unit": null,
+"rw": "W?",
+"min": null,
+"max": null,
+"cloud_key": "phaseType",
+"safety": "dangerous"
+},
+{
+"addr": 106,
+"name": "nominal_eps_voltage",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4,
+"cloud_key": "nominalEPSVolt",
+"safety": "dangerous"
+},
+{
+"addr": 107,
+"name": "nominal_eps_frequency",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "nominalEPSFre",
+"safety": "dangerous"
+},
+{
+"addr": 108,
+"name": "eps_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "epSEn",
+"safety": "caution"
+},
+{
+"addr": 109,
+"name": "bypass_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "bypassEn",
+"safety": "caution"
+},
+{
+"addr": 110,
+"name": "ups_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 111,
+"name": "reg_111",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 114,
+"name": "reg_114",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 115,
+"name": "reg_115",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 125,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 116,
+"name": "reg_116",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 117,
+"name": "forced_eps",
+"scale": 1,
+"unit": null,
+"rw": "W?",
+"min": null,
+"max": null,
+"cloud_key": "afCIValue2",
+"safety": "caution"
+},
+{
+"addr": 121,
+"name": "reconnect_v_low",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "uwRestartVoltL",
+"safety": "dangerous"
+},
+{
+"addr": 122,
+"name": "reconnect_v_high",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "uwRestartVoltH",
+"safety": "dangerous"
+},
+{
+"addr": 123,
+"name": "reconnect_f_low",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "uwRestartFreqL",
+"safety": "dangerous"
+},
+{
+"addr": 124,
+"name": "reconnect_f_high",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "uwRestartFreqH",
+"safety": "dangerous"
+},
+{
+"addr": 125,
+"name": "battery_type",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2,
+"cloud_key": "batteryType",
+"safety": "dangerous"
+},
+{
+"addr": 126,
+"name": "battery_protocol",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 31,
+"cloud_key": "batteryCompanySet",
+"safety": "dangerous"
+},
+{
+"addr": 127,
+"name": "battery_series_count",
+"scale": 1,
+"unit": null,
+"rw": "W?",
+"min": null,
+"max": null,
+"cloud_key": "batMdlSerialNum",
+"safety": "dangerous"
+},
+{
+"addr": 128,
+"name": "reg_128",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 160,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 129,
+"name": "cc_charge_current",
+"scale": 0.01,
+"unit": "A",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "intchargecurrentlimit",
+"safety": "caution"
+},
+{
+"addr": 130,
+"name": "discharge_stop_voltage",
+"scale": 0.01,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "vbatStopForDischarge",
+"safety": "caution"
+},
+{
+"addr": 131,
+"name": "constant_charge_voltage",
+"scale": 0.01,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "vbatconstantcharge",
+"safety": "caution"
+},
+{
+"addr": 132,
+"name": "reg_132",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 133,
+"name": "reg_133",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 50,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 134,
+"name": "remote_wakeup",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 165,
+"cloud_key": "remoteWakeUp",
+"safety": "caution"
+},
+{
+"addr": 137,
+"name": "load_first_charge_rate",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 0,
+"max": 100,
+"cloud_key": "loadFirstChargeRate",
+"safety": "safe"
+},
+{
+"addr": 138,
+"name": "load_first_discharge_rate",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 0,
+"max": 100,
+"cloud_key": "loadFirstDisChargeRate",
+"safety": "safe"
+},
+{
+"addr": 139,
+"name": "charge_cutoff_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 10,
+"max": 100,
+"cloud_key": "batFirststopSOC",
+"safety": "safe"
+},
+{
+"addr": 140,
+"name": "ongrid_discharge_cutoff_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 10,
+"max": 90,
+"cloud_key": "gridFirstStopSOC",
+"safety": "safe"
+},
+{
+"addr": 141,
+"name": "offgrid_discharge_cutoff_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 5,
+"max": 90,
+"cloud_key": "offLineLoadFirstStopSoc",
+"safety": "safe"
+},
+{
+"addr": 144,
+"name": "gen_charge_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "genChargeEn",
+"safety": "safe"
+},
+{
+"addr": 145,
+"name": "ac_charge_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "acchargeEn",
+"safety": "safe"
+},
+{
+"addr": 146,
+"name": "reg_146",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 147,
+"name": "remote_power_control",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 2,
+"cloud_key": "remotePowerControlEn",
+"safety": "caution"
+},
+{
+"addr": 150,
+"name": "reg_150",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 165,
+"max": 165,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 181,
+"name": "charge_priority",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2,
+"cloud_key": "periodcharge",
+"safety": "safe"
+},
+{
+"addr": 182,
+"name": "source_priority",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 10,
+"cloud_key": "periodpower",
+"safety": "safe"
+},
+{
+"addr": 183,
+"name": "lead_discharge_current",
+"scale": 0.01,
+"unit": "A",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "uwccDisChrLead",
+"safety": "caution"
+},
+{
+"addr": 184,
+"name": "reg_184",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 185,
+"name": "ongrid_recovery_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 20,
+"max": 100,
+"cloud_key": "ubOPRecoverDischargeSOC",
+"safety": "safe"
+},
+{
+"addr": 186,
+"name": "reg_186",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 500,
+"max": 4000,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 187,
+"name": "offgrid_recovery_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 0,
+"max": 100,
+"cloud_key": "ubOffGridRecoverDischargeSOC",
+"safety": "safe"
+},
+{
+"addr": 188,
+"name": "battery_low_shutdown_v",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "batUnderVol",
+"safety": "caution"
+},
+{
+"addr": 189,
+"name": "ac_charge_current",
+"scale": 0.1,
+"unit": "A",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "acChargingCurrent",
+"safety": "safe"
+},
+{
+"addr": 190,
+"name": "float_voltage",
+"scale": 0.01,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "uwFloatVLead100T",
+"safety": "caution"
+},
+{
+"addr": 191,
+"name": "bat_to_grid_voltage",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "bat2acVolt",
+"safety": "safe"
+},
+{
+"addr": 192,
+"name": "grid_to_bat_voltage",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "ac2batVolt",
+"safety": "safe"
+},
+{
+"addr": 193,
+"name": "lead_acid_subtype",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 8,
+"cloud_key": "ubLeadAcidBatSubType",
+"safety": "caution"
+},
+{
+"addr": 194,
+"name": "boost_charge_max_time",
+"scale": 1,
+"unit": "min",
+"rw": "RW",
+"min": 1,
+"max": 900,
+"cloud_key": "increCharMaxTim",
+"safety": "caution"
+},
+{
+"addr": 195,
+"name": "battery_uv_alarm",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "batUnderVoltPoint",
+"safety": "caution"
+},
+{
+"addr": 196,
+"name": "equalization_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "equalization",
+"safety": "caution"
+},
+{
+"addr": 197,
+"name": "equalization_time",
+"scale": 1,
+"unit": "min",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "eqBatteryTime",
+"safety": "caution"
+},
+{
+"addr": 198,
+"name": "equalization_timeout",
+"scale": 1,
+"unit": "min",
+"rw": "RW",
+"min": 5,
+"max": 900,
+"cloud_key": "eqBatteryTimeout",
+"safety": "caution"
+},
+{
+"addr": 199,
+"name": "equalization_cycle",
+"scale": 1,
+"unit": "day",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "equalizationCycle",
+"safety": "caution"
+},
+{
+"addr": 200,
+"name": "equalization_now",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "equalizationImmediately",
+"safety": "caution"
+},
+{
+"addr": 201,
+"name": "lcd_flags",
+"scale": 1,
+"unit": "bitmask",
+"rw": "RW",
+"min": 0,
+"max": 255,
+"cloud_key": "flcdEn",
+"safety": "caution"
+},
+{
+"addr": 202,
+"name": "low_voltage_recovery_v",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "batLVBreakRestartVolt",
+"safety": "caution"
+},
+{
+"addr": 203,
+"name": "recharge_recovery_v",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "batNeedChrVolt",
+"safety": "caution"
+},
+{
+"addr": 204,
+"name": "noncritical_load_off_v",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "nonCriticlLoad_BatDisConVolt",
+"safety": "safe"
+},
+{
+"addr": 205,
+"name": "high_voltage_disconnect_v",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "batHighVoltDisConPoint",
+"safety": "caution"
+},
+{
+"addr": 206,
+"name": "over_discharge_delay",
+"scale": 1,
+"unit": "s",
+"rw": "RW",
+"min": 5,
+"max": 50,
+"cloud_key": "batOverDisChargeDelay",
+"safety": "caution"
+},
+{
+"addr": 207,
+"name": "buzzer",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "dspBeepOnOff",
+"safety": "safe"
+},
+{
+"addr": 208,
+"name": "overload_to_bypass",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "overloadToBypass",
+"safety": "safe"
+},
+{
+"addr": 209,
+"name": "ac_input_type",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "acInputType",
+"safety": "safe"
+},
+{
+"addr": 210,
+"name": "equalization_voltage",
+"scale": 0.01,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "eqBatteryVoltage100T",
+"safety": "caution"
+},
+{
+"addr": 211,
+"name": "parallel_mode",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4,
+"cloud_key": "parallelMode",
+"safety": "dangerous"
+},
+{
+"addr": 212,
+"name": "parallel_device_id",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "ubParallelDeviveID",
+"safety": "dangerous"
+},
+{
+"addr": 213,
+"name": "parallel_device_type",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "ubParallelDeviveType",
+"safety": "dangerous"
+},
+{
+"addr": 214,
+"name": "bms_work_mode",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2,
+"cloud_key": "ubBMSWorkMode",
+"safety": "dangerous"
+},
+{
+"addr": 215,
+"name": "grid_power_compensation",
+"scale": 1,
+"unit": "W",
+"rw": "RW",
+"min": 0,
+"max": 200,
+"cloud_key": "uwGridPowerCompensation",
+"safety": "safe"
+},
+{
+"addr": 216,
+"name": "reg_216",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 217,
+"name": "reg_217",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 218,
+"name": "gen_port_mode",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 3,
+"cloud_key": "genMode",
+"safety": "caution"
+},
+{
+"addr": 219,
+"name": "gen_charge_current",
+"scale": 0.1,
+"unit": "A",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "genChargeLimit",
+"safety": "caution"
+},
+{
+"addr": 220,
+"name": "gen_input_power",
+"scale": 10,
+"unit": "W",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "genInputPower",
+"safety": "caution"
+},
+{
+"addr": 221,
+"name": "sec_eps_on_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 10,
+"max": 100,
+"cloud_key": "secEpsSoc",
+"safety": "safe"
+},
+{
+"addr": 222,
+"name": "sec_eps_on_vbat",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "secEpsVbat",
+"safety": "safe"
+},
+{
+"addr": 223,
+"name": "sec_eps_off_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 10,
+"max": 100,
+"cloud_key": "secEpsOffSoc",
+"safety": "safe"
+},
+{
+"addr": 224,
+"name": "sec_eps_off_vbat",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "secEpsOffVbat",
+"safety": "safe"
+},
+{
+"addr": 225,
+"name": "sec_eps_pv_min",
+"scale": 10,
+"unit": "W",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "secEpsPvPowerMin",
+"safety": "safe"
+},
+{
+"addr": 226,
+"name": "second_load_off_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 10,
+"max": 100,
+"cloud_key": "ubSecondLoadDisConSOC",
+"safety": "safe"
+},
+{
+"addr": 227,
+"name": "smart_load_recovery_v",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": 420,
+"max": 540,
+"cloud_key": "nonCriticlLoadRecorveVol",
+"safety": "safe"
+},
+{
+"addr": 228,
+"name": "smart_load_recovery_soc",
+"scale": 1,
+"unit": "%",
+"rw": "RW",
+"min": 10,
+"max": 100,
+"cloud_key": "nonCriticlLoadRecorveSOC",
+"safety": "safe"
+},
+{
+"addr": 229,
+"name": "reg_229",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 231,
+"name": "bluetooth_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "ubBluetoothEn",
+"safety": "caution"
+},
+{
+"addr": 232,
+"name": "reg_232",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 233,
+"name": "reg_233",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 234,
+"name": "cloud_conn_status",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 235,
+"name": "logger_comm_status",
+"scale": 1,
+"unit": null,
+"rw": "RO",
+"min": 85,
+"max": 170,
+"cloud_key": null,
+"safety": "ro"
+},
+{
+"addr": 236,
+"name": "logger_serial_ascii",
+"scale": 1,
+"unit": "ASCII",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 237,
+"name": "reg_237",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 238,
+"name": "reg_238",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 239,
+"name": "reg_239",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 240,
+"name": "reg_240",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 250,
+"name": "custom_safety",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 3,
+"cloud_key": "localSafetyCmd",
+"safety": "dangerous"
+},
+{
+"addr": 251,
+"name": "grid_uv1",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "vaclow1",
+"safety": "dangerous"
+},
+{
+"addr": 252,
+"name": "reg_252",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 253,
+"name": "reg_253",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 254,
+"name": "reg_254",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 255,
+"name": "reg_255",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 256,
+"name": "reg_256",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 257,
+"name": "reg_257",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 258,
+"name": "reg_258",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 259,
+"name": "reg_259",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 260,
+"name": "reg_260",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 261,
+"name": "reg_261",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 262,
+"name": "reg_262",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 263,
+"name": "grid_uv1_time",
+"scale": 20,
+"unit": "ms",
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": "vaclow1time",
+"safety": "dangerous"
+},
+{
+"addr": 264,
+"name": "reg_264",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 265,
+"name": "reg_265",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 266,
+"name": "reg_266",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 267,
+"name": "reg_267",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 268,
+"name": "reg_268",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 269,
+"name": "reg_269",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 270,
+"name": "reg_270",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 271,
+"name": "reg_271",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 272,
+"name": "reg_272",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 273,
+"name": "reg_273",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 274,
+"name": "reg_274",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4999,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 275,
+"name": "ten_min_overvoltage",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "u10min",
+"safety": "dangerous"
+},
+{
+"addr": 276,
+"name": "reg_276",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 65519,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 277,
+"name": "grid_connect_time",
+"scale": 1,
+"unit": "s",
+"rw": "RW",
+"min": 0,
+"max": 4000,
+"cloud_key": "timestart",
+"safety": "caution"
+},
+{
+"addr": 278,
+"name": "reconnect_time",
+"scale": 1,
+"unit": "s",
+"rw": "RW",
+"min": 0,
+"max": 4000,
+"cloud_key": "restartDelayTime",
+"safety": "caution"
+},
+{
+"addr": 279,
+"name": "power_start_slope",
+"scale": 0.1,
+"unit": "%/s",
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": "powerStartSlope",
+"safety": "caution"
+},
+{
+"addr": 280,
+"name": "power_restart_slope",
+"scale": 0.1,
+"unit": "%/s",
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": "powerRestartSlopeEE",
+"safety": "caution"
+},
+{
+"addr": 281,
+"name": "reg_281",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 282,
+"name": "reg_282",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 284,
+"name": "volt_watt_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "volWatten",
+"safety": "dangerous"
+},
+{
+"addr": 285,
+"name": "low_v_derating_low",
+"scale": 0.1,
+"unit": "V",
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": "lowVgridDeratingLowVoltPoint",
+"safety": "dangerous"
+},
+{
+"addr": 286,
+"name": "reg_286",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 287,
+"name": "reg_287",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 288,
+"name": "reg_288",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 289,
+"name": "reg_289",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 290,
+"name": "reg_290",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 60000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 299,
+"name": "over_freq_derating_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "ofDeratCurveEn",
+"safety": "dangerous"
+},
+{
+"addr": 300,
+"name": "over_freq_derating_start",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "ofreqPoint",
+"safety": "dangerous"
+},
+{
+"addr": 301,
+"name": "over_freq_derating_end",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "ofreqEndPoint",
+"safety": "dangerous"
+},
+{
+"addr": 302,
+"name": "reg_302",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 303,
+"name": "reg_303",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4499,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 304,
+"name": "reg_304",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 305,
+"name": "reg_305",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 306,
+"name": "reg_306",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 307,
+"name": "reg_307",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 308,
+"name": "reg_308",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 60000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 309,
+"name": "reg_309",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 60000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 310,
+"name": "reg_310",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 311,
+"name": "reg_311",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 60000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 315,
+"name": "under_freq_loading_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "lfUploadEN",
+"safety": "dangerous"
+},
+{
+"addr": 316,
+"name": "under_freq_loading_start",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "ufreqPoint",
+"safety": "dangerous"
+},
+{
+"addr": 317,
+"name": "under_freq_loading_end",
+"scale": 0.01,
+"unit": "Hz",
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "ufreqEndPoint",
+"safety": "dangerous"
+},
+{
+"addr": 318,
+"name": "reg_318",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 319,
+"name": "reg_319",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 60000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 320,
+"name": "reg_320",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 321,
+"name": "reg_321",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 60000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 322,
+"name": "reg_322",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 6100,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 323,
+"name": "reg_323",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 6000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 324,
+"name": "reg_324",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 60000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 325,
+"name": "reg_325",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 30000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 326,
+"name": "reg_326",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 331,
+"name": "pf_mode",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": "pfModel",
+"safety": "dangerous"
+},
+{
+"addr": 332,
+"name": "reg_332",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 333,
+"name": "reg_333",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 334,
+"name": "reg_334",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 335,
+"name": "reg_335",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 336,
+"name": "reg_336",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 100,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 337,
+"name": "reg_337",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 100,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 338,
+"name": "reg_338",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 339,
+"name": "reg_339",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 340,
+"name": "reg_340",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 341,
+"name": "reg_341",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 342,
+"name": "reg_342",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 343,
+"name": "reg_343",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 344,
+"name": "reg_344",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 346,
+"name": "reg_346",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 347,
+"name": "reg_347",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 348,
+"name": "reg_348",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 349,
+"name": "reg_349",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 350,
+"name": "reg_350",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 351,
+"name": "reg_351",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 352,
+"name": "reg_352",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 20000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 353,
+"name": "reg_353",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 20000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 354,
+"name": "reg_354",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 355,
+"name": "reg_355",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 356,
+"name": "reg_356",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 357,
+"name": "reg_357",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 358,
+"name": "reg_358",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 359,
+"name": "reg_359",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 360,
+"name": "reg_360",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 361,
+"name": "reg_361",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 362,
+"name": "reg_362",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 363,
+"name": "reg_363",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 364,
+"name": "reg_364",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 365,
+"name": "reg_365",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 366,
+"name": "reg_366",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 367,
+"name": "reg_367",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 368,
+"name": "reg_368",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 369,
+"name": "reg_369",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 370,
+"name": "zero_current_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "zeroCurrentEnable",
+"safety": "dangerous"
+},
+{
+"addr": 371,
+"name": "reg_371",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 400,
+"max": 3000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 372,
+"name": "reg_372",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 2000,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 373,
+"name": "reg_373",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 374,
+"name": "reg_374",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 375,
+"name": "reg_375",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2299,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 376,
+"name": "reg_376",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2300,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 379,
+"name": "reg_379",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 380,
+"name": "reg_380",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 5000,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 384,
+"name": "reg_384",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 65535,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 500,
+"name": "reg_500",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 501,
+"name": "reg_501",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 502,
+"name": "reg_502",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 503,
+"name": "reg_503",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 504,
+"name": "reg_504",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 505,
+"name": "reg_505",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 506,
+"name": "reg_506",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 507,
+"name": "reg_507",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 508,
+"name": "reg_508",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 509,
+"name": "reg_509",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 510,
+"name": "reg_510",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 511,
+"name": "reg_511",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 512,
+"name": "reg_512",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 513,
+"name": "reg_513",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 514,
+"name": "reg_514",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 515,
+"name": "reg_515",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 520,
+"name": "reg_520",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 521,
+"name": "reg_521",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 522,
+"name": "reg_522",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 523,
+"name": "reg_523",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 3,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 524,
+"name": "reg_524",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 525,
+"name": "reg_525",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 526,
+"name": "reg_526",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 527,
+"name": "reg_527",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 3,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 536,
+"name": "clear_fault",
+"scale": 1,
+"unit": null,
+"rw": "W?",
+"min": null,
+"max": null,
+"cloud_key": "faultClear",
+"safety": "caution"
+},
+{
+"addr": 660,
+"name": "safety_defaults",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 160,
+"max": 170,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 999,
+"name": "reg_999",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 1999,
+"name": "reg_1999",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2000,
+"name": "reg_2000",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 3,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2001,
+"name": "reg_2001",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 6,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2002,
+"name": "reg_2002",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2003,
+"name": "reg_2003",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2004,
+"name": "reg_2004",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2005,
+"name": "reg_2005",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2006,
+"name": "reg_2006",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2007,
+"name": "reg_2007",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2008,
+"name": "reg_2008",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2019,
+"name": "reg_2019",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2020,
+"name": "reg_2020",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2021,
+"name": "reg_2021",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2022,
+"name": "reg_2022",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2023,
+"name": "reg_2023",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2050,
+"name": "reg_2050",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2051,
+"name": "reg_2051",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2052,
+"name": "reg_2052",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2053,
+"name": "reg_2053",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2054,
+"name": "reg_2054",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2055,
+"name": "reg_2055",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2056,
+"name": "reg_2056",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2057,
+"name": "reg_2057",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2058,
+"name": "reg_2058",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2059,
+"name": "reg_2059",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2060,
+"name": "reg_2060",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2061,
+"name": "reg_2061",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2062,
+"name": "reg_2062",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2063,
+"name": "reg_2063",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2098,
+"name": "reg_2098",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2099,
+"name": "reg_2099",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2100,
+"name": "reg_2100",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2101,
+"name": "reg_2101",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2102,
+"name": "reg_2102",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2103,
+"name": "reg_2103",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2104,
+"name": "reg_2104",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2105,
+"name": "reg_2105",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2106,
+"name": "reg_2106",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2107,
+"name": "reg_2107",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2108,
+"name": "reg_2108",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2109,
+"name": "reg_2109",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2110,
+"name": "reg_2110",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2111,
+"name": "reg_2111",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2112,
+"name": "reg_2112",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2113,
+"name": "reg_2113",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2114,
+"name": "reg_2114",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2115,
+"name": "reg_2115",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2116,
+"name": "reg_2116",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2117,
+"name": "reg_2117",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2120,
+"name": "reg_2120",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2121,
+"name": "reg_2121",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2122,
+"name": "reg_2122",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2123,
+"name": "reg_2123",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2124,
+"name": "reg_2124",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2125,
+"name": "reg_2125",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2126,
+"name": "reg_2126",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2127,
+"name": "reg_2127",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2128,
+"name": "reg_2128",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2129,
+"name": "reg_2129",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2130,
+"name": "reg_2130",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2131,
+"name": "reg_2131",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2132,
+"name": "reg_2132",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2133,
+"name": "reg_2133",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2134,
+"name": "reg_2134",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2135,
+"name": "reg_2135",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2136,
+"name": "reg_2136",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2137,
+"name": "reg_2137",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2138,
+"name": "reg_2138",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2139,
+"name": "reg_2139",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2140,
+"name": "reg_2140",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2141,
+"name": "reg_2141",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2142,
+"name": "reg_2142",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2143,
+"name": "reg_2143",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2144,
+"name": "reg_2144",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2145,
+"name": "reg_2145",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2146,
+"name": "reg_2146",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2147,
+"name": "reg_2147",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2148,
+"name": "reg_2148",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2149,
+"name": "reg_2149",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2150,
+"name": "reg_2150",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2151,
+"name": "reg_2151",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2152,
+"name": "reg_2152",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2153,
+"name": "reg_2153",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2154,
+"name": "reg_2154",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2155,
+"name": "reg_2155",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2156,
+"name": "reg_2156",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2157,
+"name": "reg_2157",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2160,
+"name": "reg_2160",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2161,
+"name": "reg_2161",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2162,
+"name": "reg_2162",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2163,
+"name": "reg_2163",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2164,
+"name": "reg_2164",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2165,
+"name": "reg_2165",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2168,
+"name": "reg_2168",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2171,
+"name": "reg_2171",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2172,
+"name": "reg_2172",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2173,
+"name": "reg_2173",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2174,
+"name": "reg_2174",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2177,
+"name": "reg_2177",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2180,
+"name": "reg_2180",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2181,
+"name": "reg_2181",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2182,
+"name": "reg_2182",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2183,
+"name": "reg_2183",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2184,
+"name": "reg_2184",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2185,
+"name": "reg_2185",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2186,
+"name": "reg_2186",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2187,
+"name": "reg_2187",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2188,
+"name": "reg_2188",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2189,
+"name": "reg_2189",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2190,
+"name": "reg_2190",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2191,
+"name": "reg_2191",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2192,
+"name": "reg_2192",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2193,
+"name": "reg_2193",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2194,
+"name": "reg_2194",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2195,
+"name": "reg_2195",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2196,
+"name": "reg_2196",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2197,
+"name": "reg_2197",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2198,
+"name": "reg_2198",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2199,
+"name": "reg_2199",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2200,
+"name": "reg_2200",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2201,
+"name": "reg_2201",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2202,
+"name": "reg_2202",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2203,
+"name": "reg_2203",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2204,
+"name": "reg_2204",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2205,
+"name": "reg_2205",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2206,
+"name": "reg_2206",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2207,
+"name": "reg_2207",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2208,
+"name": "reg_2208",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2209,
+"name": "reg_2209",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2210,
+"name": "reg_2210",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2211,
+"name": "reg_2211",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2212,
+"name": "reg_2212",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2213,
+"name": "reg_2213",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2214,
+"name": "reg_2214",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2215,
+"name": "reg_2215",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2216,
+"name": "reg_2216",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2217,
+"name": "reg_2217",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2218,
+"name": "reg_2218",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2219,
+"name": "reg_2219",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2220,
+"name": "reg_2220",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2221,
+"name": "reg_2221",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 2573,
+"name": "inv_curr_adj_r",
+"scale": 1,
+"unit": null,
+"rw": "W?",
+"min": null,
+"max": null,
+"cloud_key": "gridCurr30RAdj",
+"safety": "dangerous"
+},
+{
+"addr": 3000,
+"name": "reg_3000",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 4,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3001,
+"name": "reg_3001",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3002,
+"name": "reg_3002",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3003,
+"name": "reg_3003",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 200,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3004,
+"name": "reg_3004",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3005,
+"name": "reg_3005",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3006,
+"name": "reg_3006",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 10,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3007,
+"name": "reg_3007",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3008,
+"name": "reg_3008",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3009,
+"name": "reg_3009",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3010,
+"name": "reg_3010",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3011,
+"name": "reg_3011",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3012,
+"name": "reg_3012",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3013,
+"name": "reg_3013",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3014,
+"name": "reg_3014",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3015,
+"name": "reg_3015",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3016,
+"name": "reg_3016",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3017,
+"name": "reg_3017",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3018,
+"name": "reg_3018",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3019,
+"name": "reg_3019",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3020,
+"name": "reg_3020",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3021,
+"name": "reg_3021",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3022,
+"name": "reg_3022",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3023,
+"name": "reg_3023",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3024,
+"name": "reg_3024",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3025,
+"name": "reg_3025",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3026,
+"name": "reg_3026",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3027,
+"name": "reg_3027",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3028,
+"name": "reg_3028",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3029,
+"name": "reg_3029",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3030,
+"name": "reg_3030",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3031,
+"name": "reg_3031",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3032,
+"name": "reg_3032",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3033,
+"name": "reg_3033",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3034,
+"name": "reg_3034",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3035,
+"name": "reg_3035",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3036,
+"name": "reg_3036",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3037,
+"name": "reg_3037",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3038,
+"name": "reg_3038",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3039,
+"name": "reg_3039",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3040,
+"name": "reg_3040",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3041,
+"name": "reg_3041",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3042,
+"name": "reg_3042",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3043,
+"name": "reg_3043",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3044,
+"name": "reg_3044",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3045,
+"name": "reg_3045",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3046,
+"name": "reg_3046",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3047,
+"name": "reg_3047",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3048,
+"name": "reg_3048",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3049,
+"name": "reg_3049",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3050,
+"name": "reg_3050",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3051,
+"name": "reg_3051",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3052,
+"name": "reg_3052",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3053,
+"name": "reg_3053",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3054,
+"name": "reg_3054",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3055,
+"name": "reg_3055",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3056,
+"name": "reg_3056",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3057,
+"name": "reg_3057",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3058,
+"name": "reg_3058",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3059,
+"name": "reg_3059",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3060,
+"name": "reg_3060",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3061,
+"name": "reg_3061",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3062,
+"name": "reg_3062",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3063,
+"name": "reg_3063",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3064,
+"name": "reg_3064",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3065,
+"name": "reg_3065",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3066,
+"name": "reg_3066",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3067,
+"name": "reg_3067",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3068,
+"name": "reg_3068",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3069,
+"name": "reg_3069",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3070,
+"name": "reg_3070",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3071,
+"name": "reg_3071",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3072,
+"name": "reg_3072",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3073,
+"name": "reg_3073",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3074,
+"name": "reg_3074",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3075,
+"name": "reg_3075",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3076,
+"name": "reg_3076",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3077,
+"name": "reg_3077",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3078,
+"name": "reg_3078",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3079,
+"name": "reg_3079",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3080,
+"name": "reg_3080",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3081,
+"name": "reg_3081",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3082,
+"name": "reg_3082",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3083,
+"name": "reg_3083",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3084,
+"name": "reg_3084",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3085,
+"name": "reg_3085",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3086,
+"name": "reg_3086",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3087,
+"name": "reg_3087",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3088,
+"name": "reg_3088",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3089,
+"name": "reg_3089",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3090,
+"name": "reg_3090",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3091,
+"name": "reg_3091",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3092,
+"name": "reg_3092",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3093,
+"name": "reg_3093",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3094,
+"name": "reg_3094",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3095,
+"name": "reg_3095",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3096,
+"name": "reg_3096",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3097,
+"name": "reg_3097",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3098,
+"name": "reg_3098",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3099,
+"name": "reg_3099",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3100,
+"name": "reg_3100",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3101,
+"name": "reg_3101",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3102,
+"name": "reg_3102",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3103,
+"name": "reg_3103",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3104,
+"name": "reg_3104",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3105,
+"name": "reg_3105",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3106,
+"name": "reg_3106",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3118,
+"name": "reg_3118",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3120,
+"name": "reg_3120",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3122,
+"name": "reg_3122",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 3124,
+"name": "second_load_period_enable",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": "ubSecondLoadPeriodEn",
+"safety": "safe"
+},
+{
+"addr": 4371,
+"name": "reg_4371",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5000,
+"name": "force_full_charge_mode",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 65535,
+"cloud_key": null,
+"safety": "caution"
+},
+{
+"addr": 5001,
+"name": "reg_5001",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 65535,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5002,
+"name": "reg_5002",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 255,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5003,
+"name": "reg_5003",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5004,
+"name": "reg_5004",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5005,
+"name": "reg_5005",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5006,
+"name": "reg_5006",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 10,
+"max": 100,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5007,
+"name": "reg_5007",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 10,
+"max": 100,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5008,
+"name": "reg_5008",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 2,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 5020,
+"name": "force_full_charge",
+"scale": 1,
+"unit": null,
+"rw": "W?",
+"min": null,
+"max": null,
+"cloud_key": "ubBatteryForceFullChargingEnable",
+"safety": "caution"
+},
+{
+"addr": 5025,
+"name": "force_full_charge_ac",
+"scale": 1,
+"unit": null,
+"rw": "W?",
+"min": null,
+"max": null,
+"cloud_key": "ubAcChargeEnable",
+"safety": "caution"
+},
+{
+"addr": 6000,
+"name": "reg_6000",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 0,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6001,
+"name": "reg_6001",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6002,
+"name": "reg_6002",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 165,
+"max": 170,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6003,
+"name": "reg_6003",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6004,
+"name": "reg_6004",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6005,
+"name": "reg_6005",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6006,
+"name": "reg_6006",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6007,
+"name": "reg_6007",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6008,
+"name": "reg_6008",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6009,
+"name": "reg_6009",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6010,
+"name": "reg_6010",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6018,
+"name": "reg_6018",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6019,
+"name": "reg_6019",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6020,
+"name": "reg_6020",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6021,
+"name": "reg_6021",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6022,
+"name": "reg_6022",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6023,
+"name": "reg_6023",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6024,
+"name": "reg_6024",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 6025,
+"name": "reg_6025",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 10001,
+"name": "gpio_pulse",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": 1,
+"max": 1,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 10002,
+"name": "reg_10002",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 10003,
+"name": "reg_10003",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 10004,
+"name": "reg_10004",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+},
+{
+"addr": 10005,
+"name": "reg_10005",
+"scale": 1,
+"unit": null,
+"rw": "RW",
+"min": null,
+"max": null,
+"cloud_key": null,
+"safety": "dangerous"
+}
+],
+"input": [
+{
+"addr": 0,
+"name": "inverter_status",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 1,
+"name": "start_delay_time",
+"scale": 1,
+"unit": "s",
+"cloud_key": null
+},
+{
+"addr": 2,
+"name": "inverter_voltage_r",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 3,
+"name": "inverter_voltage_s",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 4,
+"name": "inverter_voltage_t",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 5,
+"name": "inverter_current_r",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 6,
+"name": "inverter_current_s",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 7,
+"name": "inverter_current_t",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 8,
+"name": "bus1_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 9,
+"name": "bus2_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 10,
+"name": "inverter_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 11,
+"name": "boost_ipm_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 12,
+"name": "llc_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 13,
+"name": "battery_ntc_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 14,
+"name": "ambient_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 15,
+"name": "dc_voltage_component_r",
+"scale": 0.001,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 16,
+"name": "dc_voltage_component_s",
+"scale": 0.001,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 17,
+"name": "dc_voltage_component_t",
+"scale": 0.001,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 18,
+"name": "dc_current_component_r",
+"scale": 0.001,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 19,
+"name": "dc_current_component_s",
+"scale": 0.001,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 20,
+"name": "dc_current_component_t",
+"scale": 0.001,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 21,
+"name": "insulation_resistance",
+"scale": 1,
+"unit": "Ohm",
+"cloud_key": null
+},
+{
+"addr": 22,
+"name": "leakage_current",
+"scale": 0.001,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 23,
+"name": "history_event_count",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 24,
+"name": "system_fault_word_0",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 25,
+"name": "system_fault_word_1",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 26,
+"name": "system_fault_word_2",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 27,
+"name": "system_fault_word_3",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 28,
+"name": "system_fault_word_4",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 29,
+"name": "system_fault_word_5",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 30,
+"name": "system_fault_word_6",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 31,
+"name": "system_fault_word_7",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 32,
+"name": "inverter_fault_code",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 33,
+"name": "inverter_warning_code",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 34,
+"name": "inverter_fault_subcode",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 35,
+"name": "inverter_warning_subcode",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 36,
+"name": "device_type",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 38,
+"name": "derating_mode",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 39,
+"name": "power_lead_lag_flag",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 40,
+"name": "positive_bus_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 41,
+"name": "negative_bus_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 42,
+"name": "grid_voltage_r",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 43,
+"name": "grid_current_r",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 44,
+"name": "grid_voltage_s",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 45,
+"name": "grid_current_s",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 46,
+"name": "grid_voltage_t",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 47,
+"name": "grid_current_t",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 48,
+"name": "grid_line_voltage_rs",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 49,
+"name": "grid_line_voltage_st",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 50,
+"name": "grid_line_voltage_tr",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 51,
+"name": "grid_frequency",
+"scale": 0.01,
+"unit": "Hz",
+"cloud_key": null
+},
+{
+"addr": 52,
+"name": "power_factor",
+"scale": 0.0001,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 53,
+"name": "actual_output_percent",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 54,
+"name": "eps_frequency",
+"scale": 0.01,
+"unit": "Hz",
+"cloud_key": null
+},
+{
+"addr": 55,
+"name": "eps_voltage_r",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 56,
+"name": "eps_current_r",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 57,
+"name": "eps_voltage_s",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 58,
+"name": "eps_current_s",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 59,
+"name": "eps_voltage_t",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 60,
+"name": "eps_current_t",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 63,
+"name": "pv_channel_count",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 64,
+"name": "pv1_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 65,
+"name": "pv1_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 66,
+"name": "pv2_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 67,
+"name": "pv2_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 68,
+"name": "pv3_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 69,
+"name": "pv3_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 70,
+"name": "pv4_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 71,
+"name": "pv4_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 72,
+"name": "pv5_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 73,
+"name": "pv5_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 74,
+"name": "pv6_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 75,
+"name": "pv6_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 76,
+"name": "pv7_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 77,
+"name": "pv7_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 78,
+"name": "pv8_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 79,
+"name": "pv8_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 80,
+"name": "pv9_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 81,
+"name": "pv9_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 82,
+"name": "pv10_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 83,
+"name": "pv10_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 84,
+"name": "pv11_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 85,
+"name": "pv11_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 86,
+"name": "pv12_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 87,
+"name": "pv12_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 88,
+"name": "pv13_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 89,
+"name": "pv13_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 90,
+"name": "pv14_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 91,
+"name": "pv14_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 92,
+"name": "pv15_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 93,
+"name": "pv15_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 94,
+"name": "pv16_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 95,
+"name": "pv16_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 96,
+"name": "generator_voltage_r",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 97,
+"name": "generator_current_r",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 98,
+"name": "generator_voltage_s",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 99,
+"name": "generator_current_s",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 100,
+"name": "generator_voltage_t",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 101,
+"name": "generator_current_t",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 102,
+"name": "generator_frequency",
+"scale": 0.01,
+"unit": "Hz",
+"cloud_key": null
+},
+{
+"addr": 106,
+"name": "fan_speed",
+"scale": 1,
+"unit": "RevolutionsPerMinute",
+"cloud_key": null
+},
+{
+"addr": 107,
+"name": "operating_time",
+"scale": 0.008333,
+"unit": "s",
+"cloud_key": null
+},
+{
+"addr": 109,
+"name": "dsp_debug_word_1",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 110,
+"name": "dsp_debug_word_2",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 111,
+"name": "dsp_debug_word_3",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 112,
+"name": "dsp_debug_word_4",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 113,
+"name": "dsp_debug_word_5",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 114,
+"name": "dsp_debug_word_6",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 115,
+"name": "dsp_debug_word_7",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 116,
+"name": "dsp_debug_word_8",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 117,
+"name": "dsp_debug_word_9",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 118,
+"name": "dsp_debug_word_10",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 119,
+"name": "dsp_debug_word_11",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 120,
+"name": "dsp_debug_word_12",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 121,
+"name": "dsp_debug_word_13",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 122,
+"name": "dsp_debug_word_14",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 123,
+"name": "dsp_debug_word_15",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 124,
+"name": "dsp_debug_word_16",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 125,
+"name": "battery_priority",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 126,
+"name": "battery_type",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 127,
+"name": "battery_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 128,
+"name": "battery_soc",
+"scale": 1,
+"unit": "%",
+"cloud_key": null
+},
+{
+"addr": 129,
+"name": "battery_voltage_dsp",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 130,
+"name": "bms_status",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 131,
+"name": "bms_error_word_1",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 132,
+"name": "bms_error_word_2",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 133,
+"name": "bms_error_word_3",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 134,
+"name": "bms_error_word_4",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 135,
+"name": "bms_warning_word_1",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 136,
+"name": "bms_warning_word_2",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 137,
+"name": "bms_warning_word_3",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 138,
+"name": "bms_warning_word_4",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 141,
+"name": "battery_current",
+"scale": 0.01,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 142,
+"name": "battery_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 143,
+"name": "battery_max_charge_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 144,
+"name": "battery_max_discharge_current",
+"scale": 0.1,
+"unit": "A",
+"cloud_key": null
+},
+{
+"addr": 145,
+"name": "battery_rated_capacity",
+"scale": 0.1,
+"unit": "Ah",
+"cloud_key": null
+},
+{
+"addr": 146,
+"name": "battery_remaining_capacity",
+"scale": 0.1,
+"unit": "Ah",
+"cloud_key": null
+},
+{
+"addr": 147,
+"name": "bms_software_major",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 148,
+"name": "bms_software_minor",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 149,
+"name": "bms_hardware_version",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 150,
+"name": "battery_cell_voltage_delta",
+"scale": 0.001,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 151,
+"name": "battery_cycle_count",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 152,
+"name": "battery_soh",
+"scale": 1,
+"unit": "%",
+"cloud_key": null
+},
+{
+"addr": 153,
+"name": "battery_recommended_charge_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 154,
+"name": "battery_lv_voltage",
+"scale": 0.1,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 155,
+"name": "bms_info_word",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 156,
+"name": "battery_pack_info_word",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 157,
+"name": "battery_max_cell_voltage",
+"scale": 0.001,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 158,
+"name": "battery_min_cell_voltage",
+"scale": 0.001,
+"unit": "V",
+"cloud_key": null
+},
+{
+"addr": 159,
+"name": "battery_module_count",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 160,
+"name": "battery_cell_count",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 161,
+"name": "battery_max_voltage_cell_index",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 162,
+"name": "battery_min_voltage_cell_index",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 163,
+"name": "battery_max_cell_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 164,
+"name": "battery_min_cell_temperature",
+"scale": 0.1,
+"unit": "°C",
+"cloud_key": null
+},
+{
+"addr": 165,
+"name": "battery_max_temperature_cell_index",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 166,
+"name": "battery_min_temperature_cell_index",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 167,
+"name": "battery_protection_pack_id",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 168,
+"name": "battery_max_soc",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 169,
+"name": "battery_min_soc",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 170,
+"name": "bms_company_code",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 171,
+"name": "battery_energy_pack_id",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 172,
+"name": "battery_pack_discharge_energy",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 174,
+"name": "battery_pack_charge_energy",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 186,
+"name": "bms_debug_word_1",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 187,
+"name": "bms_debug_word_2",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 188,
+"name": "bms_debug_word_3",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 189,
+"name": "bms_debug_word_4",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 190,
+"name": "bms_debug_word_5",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 191,
+"name": "bms_debug_word_6",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 192,
+"name": "bms_debug_word_7",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 193,
+"name": "bms_debug_word_8",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 194,
+"name": "bms_debug_word_9",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 195,
+"name": "bms_debug_word_10",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 250,
+"name": "pv_total_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 252,
+"name": "pv1_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 254,
+"name": "pv2_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 256,
+"name": "pv3_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 258,
+"name": "pv4_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 260,
+"name": "pv5_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 262,
+"name": "pv6_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 264,
+"name": "pv7_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 266,
+"name": "pv8_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 268,
+"name": "pv9_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 270,
+"name": "pv10_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 272,
+"name": "pv11_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 274,
+"name": "pv12_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 276,
+"name": "pv13_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 278,
+"name": "pv14_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 280,
+"name": "pv15_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 282,
+"name": "pv16_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 284,
+"name": "output_apparent_power_total",
+"scale": 0.1,
+"unit": "VA",
+"cloud_key": null
+},
+{
+"addr": 286,
+"name": "output_active_power_total",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 288,
+"name": "output_reactive_power_total",
+"scale": 0.1,
+"unit": "var",
+"cloud_key": null
+},
+{
+"addr": 290,
+"name": "output_apparent_power_r",
+"scale": 0.1,
+"unit": "VA",
+"cloud_key": null
+},
+{
+"addr": 292,
+"name": "output_active_power_r",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 294,
+"name": "output_reactive_power_r",
+"scale": 0.1,
+"unit": "var",
+"cloud_key": null
+},
+{
+"addr": 296,
+"name": "output_apparent_power_s",
+"scale": 0.1,
+"unit": "VA",
+"cloud_key": null
+},
+{
+"addr": 298,
+"name": "output_active_power_s",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 300,
+"name": "output_reactive_power_s",
+"scale": 0.1,
+"unit": "var",
+"cloud_key": null
+},
+{
+"addr": 302,
+"name": "output_apparent_power_t",
+"scale": 0.1,
+"unit": "VA",
+"cloud_key": null
+},
+{
+"addr": 304,
+"name": "output_active_power_t",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 306,
+"name": "output_reactive_power_t",
+"scale": 0.1,
+"unit": "var",
+"cloud_key": null
+},
+{
+"addr": 314,
+"name": "power_to_user_r",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 316,
+"name": "power_to_user_s",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 318,
+"name": "power_to_user_t",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 320,
+"name": "power_to_user_total",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 322,
+"name": "grid_export_power_r",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 324,
+"name": "grid_export_power_s",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 326,
+"name": "grid_export_power_t",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 328,
+"name": "grid_export_power_total",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 330,
+"name": "load_power_total",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 332,
+"name": "eps_apparent_power_r",
+"scale": 0.1,
+"unit": "VA",
+"cloud_key": null
+},
+{
+"addr": 334,
+"name": "eps_active_power_r",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 336,
+"name": "eps_apparent_power_s",
+"scale": 0.1,
+"unit": "VA",
+"cloud_key": null
+},
+{
+"addr": 338,
+"name": "eps_active_power_s",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 340,
+"name": "eps_apparent_power_t",
+"scale": 0.1,
+"unit": "VA",
+"cloud_key": null
+},
+{
+"addr": 342,
+"name": "eps_active_power_t",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 344,
+"name": "eps_load_percent",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 345,
+"name": "system_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 347,
+"name": "self_consumption_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 349,
+"name": "battery_discharge_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 351,
+"name": "battery_charge_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 353,
+"name": "ac_charge_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 355,
+"name": "extra_inverter_grid_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 357,
+"name": "generator_apparent_power_r",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 359,
+"name": "generator_apparent_power_s",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 361,
+"name": "generator_apparent_power_t",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 363,
+"name": "generator_active_power_r",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 365,
+"name": "generator_active_power_s",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 367,
+"name": "generator_active_power_t",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 375,
+"name": "output_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 377,
+"name": "output_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 379,
+"name": "pv_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 381,
+"name": "pv_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 383,
+"name": "battery_charge_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 385,
+"name": "battery_charge_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 387,
+"name": "battery_discharge_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 389,
+"name": "battery_discharge_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 391,
+"name": "ac_charge_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 393,
+"name": "ac_charge_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 395,
+"name": "extra_inverter_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 397,
+"name": "extra_inverter_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 399,
+"name": "system_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 401,
+"name": "system_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 403,
+"name": "self_consumption_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 405,
+"name": "self_consumption_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 407,
+"name": "load_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 409,
+"name": "load_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 411,
+"name": "grid_export_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 413,
+"name": "grid_export_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 415,
+"name": "grid_import_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 417,
+"name": "grid_import_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 419,
+"name": "sold_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 421,
+"name": "sold_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 423,
+"name": "purchased_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 425,
+"name": "purchased_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 427,
+"name": "self_to_load_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 429,
+"name": "self_to_load_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 450,
+"name": "parallel_role",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 455,
+"name": "parallel_device_id",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 456,
+"name": "parallel_pv_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 458,
+"name": "parallel_grid_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 460,
+"name": "parallel_load_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 462,
+"name": "parallel_battery_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 464,
+"name": "parallel_self_consumption_power",
+"scale": 0.1,
+"unit": "W",
+"cloud_key": null
+},
+{
+"addr": 466,
+"name": "parallel_pv_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 468,
+"name": "parallel_pv_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 470,
+"name": "parallel_self_consumption_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 472,
+"name": "parallel_self_consumption_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 474,
+"name": "parallel_load_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 476,
+"name": "parallel_load_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 478,
+"name": "parallel_sold_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 480,
+"name": "parallel_sold_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 482,
+"name": "parallel_purchased_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 484,
+"name": "parallel_purchased_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 486,
+"name": "parallel_self_to_load_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 488,
+"name": "parallel_self_to_load_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 490,
+"name": "parallel_battery_soc",
+"scale": 1,
+"unit": null,
+"cloud_key": null
+},
+{
+"addr": 491,
+"name": "parallel_battery_charge_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 493,
+"name": "parallel_battery_charge_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 495,
+"name": "parallel_battery_discharge_energy_today",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+},
+{
+"addr": 497,
+"name": "parallel_battery_discharge_energy_total",
+"scale": 0.1,
+"unit": "kWh",
+"cloud_key": null
+}
+]
+}
