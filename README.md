@@ -4,6 +4,11 @@ Command line tool for hybrid inverters built on the **Aohai** platform (sold as 
 e.g. AO-6KSL-G3 / SD-PRO-EU 6.5K) that talks to the **stock Wi-Fi/BLE logger** over Bluetooth.
 No cloud, no RS-485 wiring, no soldering. Works on Linux, macOS and Windows.
 
+> [!TIP]
+> Just want to see the inverter in **Home Assistant**? Use the companion integration
+> [vetalkordyak/ha-sandisolar-ble](https://github.com/vetalkordyak/ha-sandisolar-ble) - it reads the same
+> logger over Bluetooth (host adapter or ESPHome proxy), no extra hardware.
+
 - read any input / holding register
 - write settings (dry run unless `--yes`, value is read back after writing)
 - show serial number and firmware versions
@@ -174,7 +179,7 @@ to the inverter.
 
 Prior work: [PiotrAuguscik/sandisolar-esp32](https://github.com/PiotrAuguscik/sandisolar-esp32)
 (BLE read protocol), [vetalkordyak/ha-sandisolar-ble](https://github.com/vetalkordyak/ha-sandisolar-ble)
-(Home Assistant integration).
+(Home Assistant integration, same author).
 
 ## License
 
