@@ -264,6 +264,100 @@ async def cmd_logger(a) -> None:
             print("read back:", (await lg.get_params([tag])).get(tag, b"").decode("utf-8", "replace"))
 
 
+def _cloud_login(a):
+    from .cloud import Cloud
+    user = getattr(a, "user", None) or os.environ.get("AOHAI_USER") or input("HaiPower login: ")
+    pw = os.environ.get("AOHAI_PASSWORD") or getpass.getpass("HaiPower password: ")
+    return Cloud(user, pw, a.server)
+
+
+def _show(x) -> None:
+    print(json.dumps(x, ensure_ascii=False, indent=2))
+
+
+def cmd_cloud(a) -> None:
+    import datetime
+    from .cloud import CloudError
+    from .protocol import FORCE_PARAMS, LOGGER_PARAMS, RESERVED_PARAMS
+    from .registers import check_write, fmt, to_raw
+    today = datetime.date.today().isoformat()
+    # refuse unsafe writes before asking for a password
+    if a.ccmd in ("set", "write"):
+        if a.ccmd == "set":
+            r = _find(a.key)
+            try:
+                raw = int(a.value, 0) if a.raw else to_raw(r, float(a.value))
+            except (ValueError, OverflowError):
+                sys.exit(f"{a.value!r} is not a number")
+            addr, label = r["addr"], f"{r['name']} (holding {r['addr']}) = {fmt(r, raw)}"
+        else:
+            try:
+                addr, raw = int(a.addr, 0), int(a.value, 0)
+            except ValueError:
+                sys.exit("register and value must be numbers")
+            label = f"holding {addr}"
+        print(f"cloud write {label}  [raw {raw}]")
+        try:
+            for n in check_write(addr, raw, a.force):
+                print(f"WARNING: {n}")
+        except ValueError as e:
+            sys.exit(f"refused: {e}")
+        if not a.yes:
+            print("dry run: nothing sent. Add --yes to send it through the cloud.")
+            return
+    if a.ccmd == "logger" and a.lcmd == "set":
+        tag = _tag(a.tag)
+        print(f"cloud set logger param 0x{tag:02x} ({LOGGER_PARAMS.get(tag, '?')}) = {a.value!r}")
+        if tag in RESERVED_PARAMS:
+            sys.exit(f"refused: logger parameter 0x{tag:02x} is {RESERVED_PARAMS[tag]}")
+        if tag in FORCE_PARAMS and not a.force:
+            sys.exit(f"refused: logger parameter 0x{tag:02x} changes the logger's identity or connectivity, "
+                     "wipes data or touches the update state; use --force if you are sure")
+        if not a.yes:
+            print("dry run: nothing sent. Add --yes to send it through the cloud.")
+            return
+    try:
+        c = _cloud_login(a)
+        if a.ccmd == "devices":
+            for d in c.devices():
+                print(f"inverter {d.get('dsn') or d.get('sn')}  logger {d.get('csn')}  "
+                      f"addr {d.get('addr', 1)}  {d.get('deviceName') or d.get('name') or ''}")
+            return
+        d = c.device(a.sn)
+        if a.ccmd == "status":
+            _show(c.status(d["dsn"]))
+        elif a.ccmd == "info":
+            _show(c.info(d["dsn"]))
+        elif a.ccmd == "params":
+            _show(c.params(d["dsn"]))
+        elif a.ccmd == "history":
+            _show(c.history_day(d["dsn"], a.day or today))
+        elif a.ccmd == "faults":
+            _show(c.faults(d["dsn"], a.day or today))
+        elif a.ccmd == "read":
+            vals = c.read_registers(d, a.start, a.count, holding=not a.input)
+            for i, v in enumerate(vals):
+                print(f"{a.start + i:5}  {v:6}  0x{v:04x}")
+        elif a.ccmd == "get":
+            _show(c.read_keys(d, a.keys))
+        elif a.ccmd == "time":
+            print(c.read_time(d))
+        elif a.ccmd in ("set", "write"):
+            _show(c.write_register(d, addr, raw & 0xFFFF))
+            print("sent; read back:", c.read_registers(d, addr, 1)[0])
+        elif a.ccmd == "logger":
+            if a.lcmd == "get":
+                for t in (_tag(x) for x in a.tags):
+                    print(f"0x{t:02x} {LOGGER_PARAMS.get(t, ''):22} {c.logger_get(d['csn'], t)}")
+            else:
+                _show(c.logger_set(d["csn"], tag, a.value))
+        elif a.ccmd == "live":
+            print(f"live data for logger {d['csn']} (Ctrl-C to stop)", flush=True)
+            c.live(d["csn"], lambda m: print(json.dumps(m, ensure_ascii=False), flush=True), a.seconds)
+    except CloudError as e:
+        sys.exit(str(e))
+
+
 def cmd_fw_list(a) -> None:
     rows = list(catalog())
     if a.cloud:
@@ -744,6 +838,39 @@ def main(argv: list[str] | None = None) -> None:
                     help="ARM only: send the file over Bluetooth from this computer instead of letting the logger download it")
     fs.add_argument("--force", action="store_true",
                     help="inverter: flash although the file's version family differs from the installed firmware")
+    cl = sub.add_parser("cloud", help="the same through the HaiPower cloud (needs your account)")
+    cl.add_argument("--user", help="HaiPower login (or $AOHAI_USER); password from $AOHAI_PASSWORD or prompt")
+    cl.add_argument("--server", default="eu", help="eu (default), global, or a base URL")
+    cl.add_argument("--sn", help="inverter or logger serial when the account has several devices")
+    cs = cl.add_subparsers(dest="ccmd", required=True)
+    cs.add_parser("devices", help="devices in the account")
+    cs.add_parser("status", help="live summary (power, SOC, energy counters)")
+    cs.add_parser("info", help="detailed live values")
+    cs.add_parser("params", help="all settings as the portal shows them")
+    for n, h in (("history", "one day of 5-minute records"), ("faults", "fault log of a day")):
+        x = cs.add_parser(n, help=h)
+        x.add_argument("day", nargs="?", help="YYYY-MM-DD (default: today)")
+    x = cs.add_parser("read", help="read registers live through the logger")
+    x.add_argument("start", type=int)
+    x.add_argument("count", type=int, nargs="?", default=1)
+    x.add_argument("--input", action="store_true", help="input registers instead of holding")
+    x = cs.add_parser("get", help="read settings by cloud key, live")
+    x.add_argument("keys", nargs="+")
+    cs.add_parser("time", help="inverter clock, live")
+    x = cs.add_parser("set", help="change a setting (same checks as `aohai set`)")
+    x.add_argument("key"); x.add_argument("value")
+    x.add_argument("--raw", action="store_true"); x.add_argument("--yes", action="store_true")
+    x.add_argument("--force", action="store_true")
+    x = cs.add_parser("write", help="write a raw holding register (same checks as `aohai write`)")
+    x.add_argument("addr"); x.add_argument("value")
+    x.add_argument("--yes", action="store_true"); x.add_argument("--force", action="store_true")
+    x = cs.add_parser("logger", help="logger parameters through the cloud")
+    ls = x.add_subparsers(dest="lcmd", required=True)
+    y = ls.add_parser("get"); y.add_argument("tags", nargs="+")
+    y = ls.add_parser("set"); y.add_argument("tag"); y.add_argument("value")
+    y.add_argument("--yes", action="store_true"); y.add_argument("--force", action="store_true")
+    x = cs.add_parser("live", help="live data pushed by the cloud (MQTT; needs paho-mqtt)")
+    x.add_argument("--seconds", type=float, help="stop after N seconds")
     a = ap.parse_args(argv)
     try:
         _dispatch(a)
@@ -770,6 +897,8 @@ def _dispatch(a) -> None:
         {"list": cmd_fw_list, "download": cmd_fw_download, "info": cmd_fw_info, "pack": cmd_fw_pack}[a.fwcmd](a)
     elif a.cmd == "flash":
         cmd_flash(a)
+    elif a.cmd == "cloud":
+        cmd_cloud(a)
     else:
         asyncio.run({"scan": cmd_scan, "info": cmd_info, "read": cmd_read, "write": cmd_write,
                      "logger": cmd_logger,

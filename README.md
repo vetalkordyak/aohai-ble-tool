@@ -114,6 +114,25 @@ when the value is already set (saves inverter EEPROM) and every write is read ba
 `aohai logger set` needs `--force` for parameters that change the logger's serial, server or Wi-Fi or
 wipe its data, and never sends the update parameter (`0x50`, reserved for `aohai flash`).
 
+## Cloud
+
+The same settings and readings are also available through the vendor's HaiPower cloud with your account
+(useful away from home). Writes get the same safety checks as over Bluetooth. Login and password come
+from `$AOHAI_USER` / `$AOHAI_PASSWORD` or a prompt and are never stored.
+
+```sh
+aohai cloud devices                # inverters and loggers in the account
+aohai cloud status                 # power, SOC, energy counters
+aohai cloud params                 # all settings as the portal shows them
+aohai cloud history 2026-12-01     # one day of records
+aohai cloud read 0 10              # registers, live through the logger
+aohai cloud set offLineLoadFirstStopSoc 20 --yes
+aohai cloud logger get version
+aohai cloud live                   # pushed live data (MQTT, experimental; pip install 'aohai-ble-tool[mqtt]')
+```
+
+The API is described in [docs/CLOUD_API.md](docs/CLOUD_API.md).
+
 ## What is inside the inverter
 
 The inverter is not one computer but three, each with its own firmware:
