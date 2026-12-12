@@ -216,7 +216,8 @@ There is no digital signature: the CRC only protects against corrupted downloads
 
 ## Protocol
 
-See [docs/PROTOCOL.md](docs/PROTOCOL.md). In short: GATT service `0x00FF`, characteristic `0xFF01`
+See [docs/PROTOCOL.md](docs/PROTOCOL.md). It also covers the logger's cloud connection (MQTT over TLS) and its serial console; the logger
+has no local network service, so on the local network it can only be reached by Bluetooth or by wire. In short: GATT service `0x00FF`, characteristic `0xFF01`
 (write + notify); frames carry AES-128-CBC encrypted payloads; function `0x17` passes raw Modbus RTU
 to the inverter.
 

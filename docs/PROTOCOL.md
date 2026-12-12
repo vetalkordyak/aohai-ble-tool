@@ -162,3 +162,65 @@ Notable holding registers:
 | 231 | logger Bluetooth enable |
 | 3000-3016 | time-of-use periods *(unconfirmed)* |
 | 5000-5008 | remote EMS control *(unconfirmed)* |
+
+## 7. Local network access
+
+The logger offers **no local network service**: no web page, no access-point mode, no Modbus TCP, no UDP
+discovery, no mDNS, no open ports. It only makes outgoing connections: to the cloud (below), to a
+download URL during a firmware update, and the usual DHCP/DNS. Locally it can be reached only over
+Bluetooth (sections 1-4) or by wire (section 9). The firmware contains Espressif SmartConfig code for
+Wi-Fi provisioning, but no way to start it was found *(unconfirmed)*.
+
+## 8. Cloud connection
+
+| Item | Value |
+| --- | --- |
+| Transport | MQTT 3.1.1 over TLS |
+| Server | logger parameters `0x11` / `0x12` (default `cloud.aohaidigitalpower.com:1886`); a second connection to `0x4E` / `0x4F` when parameter `0x4D` is `1` |
+| TLS | server certificate **not verified**, SNI = host name, no client certificate |
+| MQTT login | client id = user name = logger serial, plus a fixed password; keep-alive 420 s, clean session off |
+| Topics | logger publishes to `<serial>` (QoS 1), subscribes to `S/<serial>` |
+| Keep-alive | PINGREQ every 50 s; reconnects after 70 s without a ping response |
+
+Start-up: CONNECT, SUBSCRIBE, PINGREQ. The logger starts sending data only after the first ping response.
+It first sends a parameter report (function `0x19`), then the register uploads.
+
+Each MQTT message carries one frame in the Bluetooth format (section 2), with two differences: byte 3 is
+`0x07` instead of `0x01`, and the plaintext starts with the logger serial (10 bytes) followed by 20 bytes
+(functions 05, 06, 10, 16, 17, 18, 19: zeros) or by the inverter serial (30 bytes) plus 20 zeros (other
+functions). Byte 6 is `1`.
+
+| Function | Direction | Meaning |
+| --- | --- | --- |
+| `0x19` | logger → server | logger parameter report (sent after every connect); server → logger: request a report of given tags |
+| `0x03` | logger → server | holding registers, all blocks, every 2 hours |
+| `0x04` | logger → server | input registers, every few minutes aligned to 5-minute boundaries (interval probably from parameter `0x04`) *(unconfirmed)* |
+| `0x05` | server → logger | read registers `start..end` (FC 3 or 4); answered with the data |
+| `0x06` / `0x10` | server → logger | write one / several registers |
+| `0x17` | server → logger | raw Modbus RTU passthrough, as over Bluetooth |
+| `0x18` | server → logger | set logger parameters, as over Bluetooth (tag `0x50` starts a firmware update) |
+| `0x25` | logger → server | firmware update progress |
+
+Registers polled from the inverter (slave 1, every 5 s), chosen by the protocol code in holding register
+2: holding 0-374 (plus 3000-3124 for codes 1010-1999 and 2010-2999) and input 0-499; codes 10000+ use
+only holding 0-124 and input 0-124.
+
+**Local replacement server.** The server certificate is not checked, so a local MQTT broker with any TLS
+certificate that accepts the logger's login can take the cloud's place. It can be reached by
+pointing parameters `0x11` / `0x12` at it, or by local DNS for the cloud host name. The broker must answer
+CONNECT, SUBSCRIBE and PINGREQ. The logger appears to keep a new server address only after it has
+connected to it successfully *(unconfirmed)*. Not yet tried on a real logger.
+
+## 9. Serial console
+
+The serial line that links the logger to the inverter (115200 8N1) also accepts plain-text commands, with
+no password. Tag numbers are decimal:
+
+```
+USB_CMD_SET:<tag>,<value>   ->  USB_ACK_SET:<tag>,<value>     set a logger parameter (tag < 100)
+USB_CMD_GET:<tag>           ->  USB_ACK_GET:<tag>,<value>     read a logger parameter (1..99)
+```
+
+`USB_CMD_SET:32,1` restarts the logger and `USB_CMD_SET:35,1` resets it to factory settings. A second
+UART accepts the same commands as `UART_CMD_SET` / `UART_CMD_GET`, without replies. *(Unconfirmed on a
+real device.)*
