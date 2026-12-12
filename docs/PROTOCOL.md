@@ -9,7 +9,7 @@ not been checked on a real device yet.
 | Item | Value |
 | --- | --- |
 | Advertised name | logger serial, e.g. `WF12345678` |
-| Manufacturer ID | `0x3A61` (14945) |
+| Manufacturer ID | `0x3A61` (14945) or `0x3A41` |
 | Service | `0x00FF` |
 | Characteristics | `0xFF01` write + notify (all traffic), `0xFF02` read, `0xFF03` write |
 | Replies | notifications on `0xFF01`, split into MTU-3 chunks; reassemble by the length field |
@@ -124,10 +124,10 @@ BLE passthrough (function `0x17` of the logger, section 3), which is what `aohai
 | 1 select target | `06` write holding **66** = `0x0001` (ARM `.bin`) or `0x0010` (DSP `.hex`) | echo |
 | 2 size | `17 02 00 04` + u32 N | `17 02 00 02 00 00` |
 | 3 checksum | `17 03 00 04` + u32 CRC32 | `17 03 00 02 00 00` |
-| 4 erase | `17 04 00 02 00 00` | exception `97 01` while busy (repeat), then `17 04 00 02 00 00` |
-| 5 block i | `17 05` + u16 (2 + len) + u16 i + up to 1024 bytes | `17 05 00 02` + u16 i |
-| 6 end | `17 06 00 02 00 00` | `17 06 00 02 00 00` |
-| 7 result | read holding **67** | `0` while checking, `100` = accepted, `200` or more = error |
+| 4 erase | `17 04 00 02 00 00` | exception `97 01` or no answer while busy (repeat), then `17 04 00 02 00 00` |
+| 5 block i | `17 05` + u16 (2 + len) + u16 i + up to 1024 bytes | `17 05 00 02` + u16 i; exception `97 01`: send the block again |
+| 6 end | `17 06 00 02 00 00` (send it once) | `17 06 00 02 00 00` |
+| 7 result | read holding **67** | `0` while checking (~6 s), `100` = accepted, `200` or more = error |
 
 All values big-endian. N and CRC32 are the header fields: the 20-byte header itself is not sent, the rest
 of the file is sent as is (for a file that carries the header twice, the inner header is part of the data).
@@ -135,7 +135,11 @@ Block i is stored at offset i x 1024 of the ARM's external flash. After `100` th
 the image itself (an ARM file) or programs the DSP (a DSP file). Nothing is installed unless the whole file
 arrived with a matching CRC32. The ARM rejects the sequence while it reports an initialisation fault.
 
-Holding 67 reads `90` when no update is running. The final value for a DSP update has not been confirmed.
+Sending a block again is harmless. Holding 67 reads `90` when no update is running. After `end` it reads
+`0` for about 6 seconds, then `100` only for a moment before the ARM resets itself, so a reader can miss
+`100`: no answer (or `90` again) after `0` means the ARM is most likely restarting to install the file -
+do not power the inverter off, compare the firmware versions afterwards. The final value for a DSP update
+has not been confirmed.
 Writing register 66 also switches the logger into update mode for up to an hour (section 3).
 
 ## 6. Inverter registers

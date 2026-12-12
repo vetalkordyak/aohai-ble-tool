@@ -48,15 +48,16 @@ Bluetooth Enabled > Enable > **Set**. Repeat this if the logger stops advertisin
 
 ```bash
 aohai scan                         # find loggers nearby
-aohai info                         # serial and firmware versions of the nearest logger
+aohai info                         # serial and firmware versions (the only logger in range)
 aohai -d WF12345678 read input 0 40
 aohai read holding 0 70
 
 aohai regs                         # writable settings: name, cloud key, scale, firmware limits
 aohai get                          # current value of every safe setting, in physical units
 aohai get acChargingCurrent offLineLoadFirstStopSoc
-aohai set acChargingCurrent 50     # dry run: 50 A -> raw 500, checked against firmware limits
-aohai set acChargingCurrent 50 --yes   # write, then read back
+aohai set offLineLoadFirstStopSoc 20   # dry run: checked against the firmware limits (5..90 %)
+aohai set offLineLoadFirstStopSoc 20 --yes   # write, then read back
+aohai set acChargingCurrent 50 --force --yes # 50 A -> raw 500; no known limits for this one, so --force
 aohai write 201 38 --yes           # low-level raw write (same safety checks)
 
 aohai set screen_language 0 --yes  # screen language: 0 = English, 1 = Turkish
@@ -77,7 +78,7 @@ aohai fw pack my_image.bin out.bin # add the upgrade header to an image you buil
 
 aohai flash AA05_1012              # logger update: dry run, shows the command it would send
 aohai flash AA05_1012 --yes        # the logger downloads the official file from the vendor CDN
-aohai flash ./my_logger.bin --unofficial --yes   # served from this computer (HTTP Range server)
+aohai flash ./my_logger.bin --unofficial --yes   # served from this computer; asks to type FLASH LOGGER
 
 aohai flash ADBA04                 # inverter ARM update: dry run, shows versions, method and plan
 aohai flash ADBA04 --yes           # the logger downloads the file and sends it to the inverter
@@ -85,22 +86,33 @@ aohai flash ADBA03 --direct --yes  # ARM only: send the file block by block over
 aohai flash DAAA17 --yes           # DSP (power stage): official files only, always via the logger
 ```
 
-An inverter update asks you to type `FLASH ARM` / `FLASH DSP` before it starts. The inverter installs
-nothing unless the whole file arrived and its CRC32 matches, so an interrupted transfer leaves the running
-firmware untouched; at the end the inverter restarts by itself. The inverter update sequence has been
-checked against the firmware but **not yet on a real inverter** - start with the logger, and keep the
-official files at hand.
+An inverter update shows the logger name and asks you to type `FLASH ARM` / `FLASH DSP` before it starts.
+The file's version family (the four letters, e.g. `ADBA`) must match the firmware the inverter runs,
+otherwise the update is refused (`--force` overrides); a downgrade only gives a warning. The inverter
+installs nothing unless the whole file arrived and its CRC32 matches, so an interrupted transfer leaves the
+running firmware untouched; the logger then stays in update mode (no data for the cloud / Home Assistant)
+until it reboots itself within an hour, or at once with `aohai logger set reboot 1 --yes`. At the end the
+inverter restarts by itself: the "accepted" status is visible only for a moment, so if the tool misses it,
+it says so, tells you not to power the inverter off and compares the firmware versions afterwards. It
+reports success only when the inverter shows the version of the file. The inverter update sequence has
+**not been tried on a real inverter yet** - start with the logger, and keep the official files at hand.
 
 Every `flash` first checks the file: header, length, CRC32, firmware type and target, and whether it is a
-known official release (SHA-256). Unofficial files need `--unofficial`; unofficial DSP (power stage)
-firmware is always refused. For a logger update the logger must reach your computer over Wi-Fi when the
-file is served locally.
+known official release (SHA-256). Unofficial files need `--unofficial` (and, for the logger, typing
+`FLASH LOGGER`); unofficial DSP (power stage) firmware is always refused. For a logger update the logger
+must reach your computer over Wi-Fi when the file is served locally; the temporary server listens only on
+this computer's address in the logger's network. Downloads are checked against the catalog (size, SHA-256)
+before they are stored.
+
+If more than one logger is in range, choose one with `-d NAME`.
 
 Safety checks: values outside the inverter's own write limits are refused; registers marked dangerous
-(battery type, BMS mode, grid protection, ...) need `--force`; service commands are only available as
-named `aohai action`s (erasing calibration or the grid code is never sent), and the firmware update
-target register is reserved for `aohai flash`. Writes are skipped when the value is
-already set (saves inverter EEPROM) and every write is read back.
+(battery type, BMS mode, grid protection, ...) and registers whose limits are not known need `--force`;
+service commands are only available as named `aohai action`s (erasing calibration or the grid code is
+never sent), and the firmware update target register is reserved for `aohai flash`. Writes are skipped
+when the value is already set (saves inverter EEPROM) and every write is read back.
+`aohai logger set` needs `--force` for parameters that change the logger's serial, server or Wi-Fi or
+wipe its data, and never sends the update parameter (`0x50`, reserved for `aohai flash`).
 
 ## What is inside the inverter
 

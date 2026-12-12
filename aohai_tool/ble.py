@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import struct
+import warnings
 
 from bleak import BleakClient, BleakScanner
 
@@ -10,14 +11,48 @@ from . import protocol as p
 
 SERVICE = "000000ff-0000-1000-8000-00805f9b34fb"
 CHAR = "0000ff01-0000-1000-8000-00805f9b34fb"
-MANUFACTURER_ID = 14945
+MANUFACTURER_IDS = (0x3A61, 0x3A41)
+NOT_FOUND = ("logger not found (is Bluetooth enabled on the logger? "
+             "HaiPower app: Setting > General Setting > Bluetooth Enabled > Enable > Set)")
 
 
 def _is_logger(dev, adv) -> bool:
-    name = adv.local_name or dev.name or ""
-    return (MANUFACTURER_ID in (adv.manufacturer_data or {})
-            or SERVICE in [u.lower() for u in (adv.service_uuids or [])]
-            or (name.startswith("WF") and len(name) >= 8))
+    """A logger advertises the vendor's manufacturer id or the 0x00FF service; the name alone is not enough."""
+    return (any(m in (adv.manufacturer_data or {}) for m in MANUFACTURER_IDS)
+            or SERVICE in [u.lower() for u in (adv.service_uuids or [])])
+
+
+def _name(dev, adv) -> str:
+    return adv.local_name or dev.name or ""
+
+
+def _rssi(adv) -> int:
+    return adv.rssi if adv.rssi is not None else -999
+
+
+def pick(found, target: str | None):
+    """Choose the logger among scan results [(device, advertisement)]: returns (device, name).
+
+    No target: the only logger in range (several -> error listing them). With a target (name or address):
+    that device, the strongest one if it was seen more than once.
+    """
+    if target is None:
+        cands = [(d, adv) for d, adv in found if _is_logger(d, adv)]
+    else:
+        cands = [(d, adv) for d, adv in found
+                 if target == _name(d, adv) or target.lower() == d.address.lower()]
+    cands.sort(key=lambda c: -_rssi(c[1]))
+    if not cands:
+        raise RuntimeError(NOT_FOUND)
+    if target is None and len(cands) > 1:
+        rows = "\n".join(f"  {_name(d, adv) or '?':14} {d.address}  RSSI {_rssi(adv)}" for d, adv in cands)
+        raise RuntimeError(f"more than one logger in range, choose one with -d NAME:\n{rows}")
+    dev, adv = cands[0]
+    name = _name(dev, adv)
+    if not name:
+        raise RuntimeError(f"the logger at {dev.address} did not advertise its name (the protocol needs it); "
+                           "try again or move closer")
+    return dev, name
 
 
 async def scan(timeout: float = 8.0) -> list[tuple[str, str, int]]:
@@ -25,7 +60,7 @@ async def scan(timeout: float = 8.0) -> list[tuple[str, str, int]]:
     out = []
     for dev, adv in found.values():
         if _is_logger(dev, adv):
-            out.append((adv.local_name or dev.name or "?", dev.address, adv.rssi))
+            out.append((_name(dev, adv) or "?", dev.address, _rssi(adv)))
     return sorted(out, key=lambda x: -x[2])
 
 
@@ -41,21 +76,25 @@ class Logger:
         self._frames: asyncio.Queue[bytes] = asyncio.Queue()
 
     async def __aenter__(self) -> "Logger":
-        dev = None
         found = await BleakScanner.discover(timeout=self.timeout, return_adv=True)
-        for d, adv in found.values():
-            name = adv.local_name or d.name or ""
-            if not _is_logger(d, adv):
-                continue
-            if self.target in (None, name, d.address) or (self.target or "").lower() == d.address.lower():
-                dev, self.name = d, name.encode()
-                break
-        if dev is None:
-            raise RuntimeError("logger not found (is Bluetooth enabled on the logger? "
-                               "HaiPower app: Setting > General Setting > Bluetooth Enabled > Enable > Set)")
+        dev, name = pick(list(found.values()), self.target)
+        self.name = name.encode()
         self.client = BleakClient(dev)
-        await self.client.connect()
-        await self.client.start_notify(CHAR, self._on_notify)
+        try:
+            await self.client.connect()
+            await self.client.start_notify(CHAR, self._on_notify)
+            acquire = getattr(getattr(self.client, "_backend", None), "_acquire_mtu", None)
+            if acquire:  # BlueZ reports the real MTU only after this
+                try:
+                    await acquire()
+                except Exception:
+                    pass
+        except BaseException:
+            try:
+                await self.client.disconnect()
+            except Exception:
+                pass
+            raise
         return self
 
     async def __aexit__(self, *exc) -> None:
@@ -76,10 +115,15 @@ class Logger:
 
     @property
     def mtu(self) -> int:
-        return getattr(self.client, "mtu_size", 23) or 23
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return getattr(self.client, "mtu_size", 23) or 23
 
     async def request(self, func: int, body: bytes) -> tuple[int, bytes]:
-        """Send one frame, wait for the reply with the same correlation id. Returns (func, body)."""
+        """Send one frame, wait for the reply with the same correlation id. Returns (func, body).
+
+        Frames that do not parse or carry another correlation id are skipped; asyncio.TimeoutError if
+        no matching reply arrives within `timeout` seconds."""
         self._corr = self._corr % 254 + 1
         frame = p.build_frame(self.name, func, body, self._corr)
         while not self._frames.empty():
@@ -88,9 +132,17 @@ class Logger:
         chunk = max(20, self.mtu - 3)
         for i in range(0, len(frame), chunk):
             await self.client.write_gatt_char(CHAR, frame[i:i + chunk], response=True)
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + self.timeout   # for the whole exchange, not per frame
         while True:
-            reply = await asyncio.wait_for(self._frames.get(), self.timeout)
-            corr, rfunc, rbody = p.parse_frame(self.name, reply)
+            left = deadline - loop.time()
+            if left <= 0:
+                raise asyncio.TimeoutError()
+            reply = await asyncio.wait_for(self._frames.get(), left)
+            try:
+                corr, rfunc, rbody = p.parse_frame(self.name, reply)
+            except ValueError:
+                continue                        # damaged frame or a frame for another logger
             if corr == self._corr:
                 return rfunc, rbody
 

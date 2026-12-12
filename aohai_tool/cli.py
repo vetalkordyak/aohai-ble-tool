@@ -6,6 +6,7 @@ import asyncio
 import getpass
 import json
 import os
+import re
 import sys
 from importlib import resources
 from pathlib import Path
@@ -29,6 +30,34 @@ def versions_from_holding(h: list[int]) -> dict:
         "version_b": _ascii(h, 31, 2) + f"{h[33]:02d}",
         "version_c": _ascii(h, 34, 2) + f"{h[36]:02d}",
     }
+
+
+VERSION_FIELDS = ("version_a", "version_b", "version_c")
+
+
+def version_field(kind: str, file_version: str | None, installed: dict, cat: list[dict]) -> tuple[str | None, str]:
+    """Find the installed version that belongs to the firmware in the file, by its 4-letter family
+    (ADBA.., DAAA..). Returns (field, verdict): verdict is "same", "upgrade", "downgrade", "mismatch"
+    (the inverter reports versions, but none of this family) or "unknown" (cannot be determined: no
+    version in the file name, or the inverter reports no usable versions). With "mismatch" the field is
+    the one holding this kind of firmware if a catalog entry tells, else None.
+    """
+    fv = (file_version or "").upper()
+    fam = fv[:4]
+    known = len(fam) == 4 and fam.isalpha()
+    have = {k: str(installed.get(k) or "").upper() for k in VERSION_FIELDS}
+    if known:
+        for k, v in have.items():
+            if v[:4] == fam:
+                try:
+                    old, new = int(v[4:6]), int(fv[4:6])
+                except ValueError:
+                    return k, "unknown"
+                return k, "same" if new == old else "upgrade" if new > old else "downgrade"
+    families = {str(r["version"])[:4].upper() for r in cat if r.get("kind") == kind}
+    field = next((k for k, v in have.items() if v[:4] in families), None)
+    readable = any(re.match(r"[A-Z]{4}\d\d", v) for v in have.values())
+    return field, "mismatch" if known and readable else "unknown"
 
 
 def catalog() -> list[dict]:
@@ -67,12 +96,10 @@ async def cmd_write(a) -> None:
     vals = a.values
     print(f"write holding {a.addr}{'..' + str(a.addr + len(vals) - 1) if len(vals) > 1 else ''} = {vals}")
     try:
-        notes = [n for i, v in enumerate(vals) for n in check_write(a.addr + i, v, a.force)]
+        notes = [n for i, v in enumerate(vals)
+                 for n in check_write(a.addr + i, v, a.force, single=len(vals) == 1)]
     except ValueError as e:
         sys.exit(f"refused: {e}")
-    if any((r & 0xFF) == 0x42 for r in range(a.addr, a.addr + len(vals))) and len(vals) == 1:
-        notes.append("the logger treats a single write to a register whose low byte is 0x42 "
-                     "(66, 322, ...) as a special command: it pauses cloud polling and reboots after 1 hour")
     for n in notes:
         print(f"WARNING: {n}")
     await _do_write(a, a.addr, vals)
@@ -83,10 +110,11 @@ async def _do_write(a, addr: int, vals: list[int]) -> None:
     if not a.yes:
         print("dry run: nothing sent. Add --yes to write.")
         return
+    want = [v & 0xFFFF for v in vals]   # registers are 16 bit: -1 reads back as 65535
     async with Logger(a.device) as lg:
         before = await lg.read(addr, len(vals), holding=True)
         print(f"current: {before}")
-        if before == vals:
+        if before == want:
             print("already set, nothing written")
             return
         if len(vals) == 1:
@@ -95,7 +123,7 @@ async def _do_write(a, addr: int, vals: list[int]) -> None:
             await lg.write_many(addr, vals)
         after = await lg.read(addr, len(vals), holding=True)
         print(f"read back: {after}")
-        if after != vals:
+        if after != want:
             sys.exit("read-back differs: the inverter did not accept the value")
 
 
@@ -152,10 +180,18 @@ def cmd_regs(a) -> None:
               f"{r.get('unit') or '':8} {lim:14} {r['safety']}")
 
 
+def _find(key: str) -> dict:
+    from .registers import find
+    try:
+        return find(key)
+    except KeyError as e:
+        sys.exit(e.args[0])
+
+
 async def cmd_get(a) -> None:
     from .ble import Logger
-    from .registers import HOLDING, find, fmt
-    regs = [find(k) for k in a.keys] or [r for r in HOLDING.values() if r["safety"] in ("safe", "caution")]
+    from .registers import HOLDING, fmt
+    regs = [_find(k) for k in a.keys] or [r for r in HOLDING.values() if r["safety"] in ("safe", "caution")]
     async with Logger(a.device) as lg:
         lo, hi = min(r["addr"] for r in regs), max(r["addr"] for r in regs)
         cache: dict[int, int] = {}
@@ -169,9 +205,12 @@ async def cmd_get(a) -> None:
 
 
 async def cmd_set(a) -> None:
-    from .registers import check_write, find, fmt, to_raw
-    r = find(a.key)
-    raw = int(a.value) if a.raw else to_raw(r, float(a.value))
+    from .registers import check_write, fmt, to_raw
+    r = _find(a.key)
+    try:
+        raw = int(a.value, 0) if a.raw else to_raw(r, float(a.value))
+    except (ValueError, OverflowError):
+        sys.exit(f"{a.value!r} is not a number")
     print(f"set {r['name']} (holding {r['addr']}) = {fmt(r, raw)}  [raw {raw}]")
     try:
         notes = check_write(r["addr"], raw, a.force)
@@ -189,28 +228,39 @@ def _tag(x: str) -> int:
 
 async def cmd_logger(a) -> None:
     from .ble import Logger
-    from .protocol import DANGEROUS_PARAMS, LOGGER_PARAMS
+    from .protocol import DANGEROUS_PARAMS, FORCE_PARAMS, LOGGER_PARAMS, RESERVED_PARAMS
     if a.lcmd == "params":
         for t, n in sorted(LOGGER_PARAMS.items()):
-            print(f"0x{t:02x}  {n}{'  (needs --yes)' if t in DANGEROUS_PARAMS else ''}")
+            note = ("  (not settable: " + RESERVED_PARAMS[t] + ")" if t in RESERVED_PARAMS
+                    else "  (set needs --force)" if t in FORCE_PARAMS else "")
+            print(f"0x{t:02x}  {n}{note}")
         return
+    try:
+        tags = [_tag(x) for x in ([a.tag] if a.lcmd == "set"
+                                  else a.tags or ["version", "serial", "server", "server_port", "time", "wifi_ssid"])]
+    except ValueError:
+        sys.exit("unknown logger parameter (see `aohai logger params`; numbers like 0x15 also work)")
     if a.lcmd == "get":
-        tags = [_tag(x) for x in (a.tags or ["version", "serial", "server", "server_port", "time", "wifi_ssid"])]
         async with Logger(a.device) as lg:
             vals = await lg.get_params(tags)
         for t in tags:
             v = vals.get(t, b"")
             print(f"0x{t:02x} {LOGGER_PARAMS.get(t, ''):22} {v.decode('utf-8', 'replace')}")
         return
-    tag, value = _tag(a.tag), a.value.encode()
+    tag, value = tags[0], a.value.encode()
     print(f"set logger param 0x{tag:02x} ({LOGGER_PARAMS.get(tag, '?')}) = {a.value!r}")
+    if tag in RESERVED_PARAMS:
+        sys.exit(f"refused: logger parameter 0x{tag:02x} is {RESERVED_PARAMS[tag]}")
+    if tag in FORCE_PARAMS and not a.force:
+        sys.exit(f"refused: logger parameter 0x{tag:02x} ({LOGGER_PARAMS.get(tag, '?')}) changes the logger's "
+                 "identity or connectivity, wipes data or touches the update state; use --force if you are sure")
     if not a.yes:
         print("dry run: nothing sent. Add --yes to send."
               + ("  WARNING: this parameter reboots, wipes or changes connectivity." if tag in DANGEROUS_PARAMS else ""))
         return
     async with Logger(a.device) as lg:
         await lg.set_params([(tag, value)])
-        if tag not in (0x20, 0x23, 0x50):
+        if tag not in (0x20, 0x23):
             print("read back:", (await lg.get_params([tag])).get(tag, b"").decode("utf-8", "replace"))
 
 
@@ -234,34 +284,59 @@ def cmd_fw_list(a) -> None:
 
 
 def cmd_fw_download(a) -> None:
-    url = a.what
-    if not url.startswith("http"):
-        hits = [r for r in catalog() if a.what.lower() in (r["version"].lower(), Path(r["url"]).name.lower())]
-        if not hits:
+    url, cat = a.what, catalog()
+    if url.startswith(("http://", "https://")):
+        entry = next((r for r in cat if r["url"] == url), None)
+    else:
+        entry = next((r for r in cat if a.what.lower() in (r["version"].lower(), Path(r["url"]).name.lower())), None)
+        if not entry:
             sys.exit(f"{a.what}: not in catalog; pass a full URL")
-        url = hits[0]["url"]
+        url = entry["url"]
     CACHE.mkdir(parents=True, exist_ok=True)
-    dst = CACHE / Path(url).name
-    with requests.get(url, stream=True, timeout=30) as r:
-        r.raise_for_status()
-        tmp = dst.with_suffix(dst.suffix + ".part")
-        with open(tmp, "wb") as f:
-            for chunk in r.iter_content(1 << 16):
-                f.write(chunk)
+    dst = CACHE / Path(url.split("?")[0]).name
+    tmp = dst.with_name(dst.name + ".part")
+    try:
+        try:
+            with requests.get(url, stream=True, timeout=30) as r:
+                r.raise_for_status()
+                with open(tmp, "wb") as f:
+                    for chunk in r.iter_content(1 << 16):
+                        f.write(chunk)
+        except requests.RequestException as e:
+            sys.exit(f"download failed: {e}")
+        data = tmp.read_bytes()
+        # Checked before the file gets its final name, so a bad download never lands in the cache.
+        if entry and entry.get("size") not in (None, len(data)):
+            sys.exit(f"download refused: size {len(data)} differs from the catalog ({entry['size']}); nothing saved")
+        if entry and entry.get("sha256") and fw.sha256(data) != entry["sha256"]:
+            sys.exit("download refused: SHA-256 differs from the catalog; nothing saved")
+        try:
+            info = fw.inspect(dst, data)
+        except ValueError as e:
+            sys.exit(f"download refused: {e}; nothing saved")
+        if not info.ok:
+            sys.exit("download refused: the file failed validation (length / CRC32 / type); nothing saved")
         tmp.replace(dst)
-    info = fw.inspect(dst)
-    print(f"{dst}  {info.kind} {info.version}  CRC {'OK' if info.crc_ok else 'BAD'}")
-    if not info.ok:
-        sys.exit("downloaded file failed validation")
+    finally:
+        tmp.unlink(missing_ok=True)
+    print(f"{dst}  {info.kind} {info.version}  CRC OK" + ("  matches the catalog (size, SHA-256)" if entry else ""))
 
 
 def cmd_fw_info(a) -> None:
+    bad = False
     for p in a.files:
-        i = fw.inspect(p)
+        try:
+            i = fw.inspect(p)
+        except (OSError, ValueError) as e:
+            print(f"{p}\n  cannot check: {e}")
+            bad = True
+            continue
         print(f"{p}\n  kind {i.kind}  version {i.version}  size {i.size}  "
               f"length {'OK' if i.length_ok else 'BAD'}  CRC32 {'OK' if i.crc_ok else 'BAD'}")
         for n in i.notes:
             print(f"  {n}")
+    if bad:
+        sys.exit(1)
 
 
 def resolve_file(what: str) -> Path:
@@ -278,14 +353,17 @@ def resolve_file(what: str) -> Path:
     return p
 
 
-def preflight(path: Path, unofficial: bool) -> tuple[fw.FirmwareInfo, dict | None]:
-    info = fw.inspect(path)
+def preflight(path: Path, data: bytes, unofficial: bool) -> tuple[fw.FirmwareInfo, dict | None]:
+    try:
+        info = fw.inspect(path, data)
+    except ValueError as e:
+        sys.exit(f"refused: {path}: {e}")
     print(f"file    {path}")
     print(f"type    {info.kind}   version {info.version}   size {info.size}")
     print(f"header  length {'OK' if info.length_ok else 'BAD'}   CRC32 {'OK' if info.crc_ok else 'BAD'}")
     if not info.ok:
         sys.exit("refused: the file failed validation")
-    off = fw.official(path, catalog())
+    off = fw.official(data, catalog())
     if off:
         print(f"official vendor file ({off['url']})")
     elif not unofficial:
@@ -305,12 +383,43 @@ async def _logger_version(device: str | None) -> str | None:
         return None
 
 
-async def flash_logger(a, path: Path, off: dict | None) -> None:
+def _local_server(data: bytes, name: str, ip: str | None, port: int):
+    """HTTP server for the file, listening only on this computer's address towards the logger."""
+    from .ota import RangeServer, local_ip_towards
+    try:
+        host = local_ip_towards(ip)
+    except OSError as e:
+        sys.exit(f"cannot serve the file from this computer: no route to the logger (its IP: {ip or 'none'}): {e}")
+    try:
+        return RangeServer(data, name, host, port)
+    except OSError as e:
+        sys.exit(f"cannot start the download server on {host}:{port}: {e}")
+
+
+def _upgrade_value(k: int, url: str) -> bytes:
+    from .ota import upgrade_value
+    try:
+        return upgrade_value(k, url)
+    except ValueError as e:
+        sys.exit(f"refused: {e}")
+
+
+async def _start_upgrade(device: str, value: bytes) -> None:
+    """Send logger parameter 0x50. A lost reply is not an error: the logger may already be downloading."""
+    from .ble import Logger
+    async with Logger(device) as lg:
+        try:
+            await lg.set_params([(0x50, value)])
+        except asyncio.TimeoutError:
+            print("no answer to the update command - the logger may have started anyway; watching")
+
+
+async def flash_logger(a, path: Path, data: bytes, info, off: dict | None) -> None:
     import time
     from .ble import Logger
     from . import ota
     try:
-        ota.check_logger_image(path)
+        ota.check_logger_image(data)
     except ValueError as e:
         sys.exit(f"refused: {e}")
     async with Logger(a.device) as lg:
@@ -319,26 +428,29 @@ async def flash_logger(a, path: Path, off: dict | None) -> None:
     before = p.get(0x15, b"").decode(errors="replace")
     ip = p.get(0x0E, b"").decode(errors="replace") or None
     print(f"logger  {device}  firmware {before}  ip {ip}  wifi {p.get(0x38, b'').decode(errors='replace')}")
-    use_vendor = off is not None and not a.local
     server = None
-    if use_vendor:
+    if off is not None and not a.local:
         url = off["url"]
         print(f"the logger will download the file itself from {url}")
     else:
-        server = ota.RangeServer(path, port=a.port)
-        url = server.url(local_ip_towards_or_exit(ip))
+        server = _local_server(data, path.name, ip, a.port)
+        url = server.url()
         print(f"the logger will download the file from this computer: {url}")
         print("(the logger must reach this computer over Wi-Fi; allow incoming connections in the firewall)")
-    value = ota.upgrade_value(ota.K_LOGGER, url)
+    value = _upgrade_value(ota.K_LOGGER, url)
     print(f"command: logger param 0x50 = {value.decode()}")
     if not a.yes:
+        if server:
+            server.close()
         print("dry run: nothing sent. Add --yes to start the update.")
         return
-    with (server or _Null()):
-        async with Logger(device) as lg:
-            await lg.set_params([(0x50, value)])
+    if off is None and input(f"unofficial firmware for logger {device}: type FLASH LOGGER to continue: "
+                             ).strip() != "FLASH LOGGER":
+        sys.exit("cancelled")
+    with (server or _Null()):       # the server stays up for the whole wait
+        await _start_upgrade(device, value)
         print("update started; the logger stops answering over BLE while it downloads")
-        t0, last = time.time(), -1
+        t0, last, seen = time.time(), -1, None
         while time.time() - t0 < 900:
             await asyncio.sleep(5)
             if server:
@@ -352,9 +464,21 @@ async def flash_logger(a, path: Path, off: dict | None) -> None:
             if time.time() - t0 < 45:
                 continue
             v = await _logger_version(device)
-            if v:
-                print(f"logger answers again: firmware {v} (was {before})")
+            if not v:
+                continue
+            seen = v
+            if v == info.version == before:
+                print(f"logger answers: firmware {v} - the same version as before, so the version "
+                      "cannot confirm that the update was installed")
                 return
+            if v != before:
+                print(f"logger updated: firmware {v} (was {before})")
+                return
+        if seen:
+            sys.exit(f"versions unchanged: the logger still runs {seen} after 15 minutes - "
+                     "the update does not seem to have been installed")
+        if server and server.sent < server.size:
+            sys.exit(f"the logger downloaded only {server.progress}% in 15 minutes; it keeps the old firmware")
         sys.exit("no answer from the logger after 15 minutes; it keeps the old firmware if the update failed")
 
 
@@ -366,23 +490,22 @@ class _Null:
         return False
 
 
-def local_ip_towards_or_exit(ip: str | None) -> str:
-    from .ota import local_ip_towards
-    try:
-        return local_ip_towards(ip)
-    except OSError as e:
-        sys.exit(f"cannot find a local address towards the logger ({ip}): {e}")
-
-
 def cmd_flash(a) -> None:
     path = resolve_file(a.file)
-    info, off = preflight(path, a.unofficial)
+    try:
+        data = path.read_bytes()    # read once: the bytes that are checked are the bytes that are sent
+    except OSError as e:
+        sys.exit(f"cannot read {path}: {e}")
+    info, off = preflight(path, data, a.unofficial)
     if info.kind == "dsp" and not off:
         sys.exit("refused: only official DSP (power stage) firmware can be flashed")
     if info.kind == "logger":
-        asyncio.run(flash_logger(a, path, off))
+        if a.direct:
+            sys.exit("refused: --direct is only for inverter ARM firmware; "
+                     "the logger always downloads its own firmware over Wi-Fi")
+        asyncio.run(flash_logger(a, path, data, info, off))
         return
-    asyncio.run(flash_inverter(a, path, info, off))
+    asyncio.run(flash_inverter(a, path, data, info, off))
 
 
 async def _inverter_versions(device: str | None) -> dict | None:
@@ -394,7 +517,56 @@ async def _inverter_versions(device: str | None) -> dict | None:
         return None
 
 
-async def flash_inverter(a, path: Path, info, off: dict | None) -> None:
+UPDATE_MODE_NOTE = ("The logger stays in update mode (no data for the cloud / Home Assistant) until it reboots "
+                    "itself within an hour; to end that now: aohai logger set reboot 1 --yes")
+UNTOUCHED = ("The running firmware is untouched: the inverter installs nothing unless the whole file arrived "
+             "and its checksum matched.\n" + UPDATE_MODE_NOTE)
+RESTARTING = ("no final status seen: the inverter is probably restarting to install the firmware.\n"
+              "Do NOT power it off. The versions are checked below.")
+
+
+async def _direct(device: str, upg: bytes, kind: str) -> None:
+    """Send the file over Bluetooth and watch the result. Exits unless the file was (or may have been) accepted."""
+    import time
+    from bleak.exc import BleakError
+    from .ble import Logger
+    from .protocol import ModbusError
+    from . import inverter_flash as inf
+    t0 = time.time()
+
+    def report(i: int, total: int) -> None:
+        if i == total or i % 25 == 0:
+            el = time.time() - t0
+            print(f"  block {i}/{total}  {100 * i // total}%  {el / i * (total - i) / 60:.1f} min left", flush=True)
+
+    stage = "connect"
+    try:
+        async with Logger(device, timeout=15) as lg:
+            stage = "transfer"
+            await inf.direct_transfer(lg, upg, kind, report, end=False)
+            stage = "result"                    # from here on the inverter may be installing
+            await inf.send_end(lg)
+            print("transfer complete; the inverter checks the file")
+            status = await inf.wait_result(lg)
+    except (KeyboardInterrupt, asyncio.CancelledError):
+        print("\ninterrupted. " + (UNTOUCHED if stage != "result" else RESTARTING), file=sys.stderr)
+        raise
+    except (RuntimeError, BleakError, asyncio.TimeoutError, ValueError, ModbusError, OSError) as e:
+        if stage == "connect":
+            sys.exit(f"could not connect to the logger, nothing was sent: {e}")
+        if stage == "transfer":
+            sys.exit(f"transfer stopped: {e!s}\n{UNTOUCHED}")
+        if isinstance(e, inf.FlashError):       # error code >= 200
+            sys.exit(f"the inverter rejected the file: {e}\n{UPDATE_MODE_NOTE}")
+        print(f"connection lost while waiting for the result ({e!r})")
+        status = "unknown"
+    if status == "ok":
+        print("the inverter accepted the file (status 100) and restarts to install it; do not switch it off")
+    else:
+        print(RESTARTING)
+
+
+async def flash_inverter(a, path: Path, data: bytes, info, off: dict | None) -> None:
     import time
     from .ble import Logger
     from . import inverter_flash as inf, ota
@@ -403,17 +575,36 @@ async def flash_inverter(a, path: Path, info, off: dict | None) -> None:
         sys.exit(f"refused: cannot tell whether {path.name} is ARM or DSP firmware")
     if a.direct and kind == "dsp":
         sys.exit("refused: DSP firmware is only sent the vendor way (by the logger); drop --direct")
-    upg = path.read_bytes()
-    payload, n, _ = inf.split(upg)
+    _, n, _ = inf.split(data)
     async with Logger(a.device) as lg:
-        device = lg.name.decode()
+        device, mtu = lg.name.decode(), lg.mtu
         before = versions_from_holding(await lg.read(0, 70, holding=True))
         prm = await lg.get_params([0x0E])
     ip = prm.get(0x0E, b"").decode(errors="replace") or None
+    print(f"logger  {device}")
     print(f"inverter versions now: {before}")
+    filev = (info.version or "").upper()[:6]
+    field, verdict = version_field(kind, info.version, before, catalog())
+    if verdict == "mismatch":
+        msg = (f"the file is {filev} but the inverter runs "
+               f"{before[field] if field else ' / '.join(before[k] for k in VERSION_FIELDS)}: "
+               "another firmware family, probably for another model")
+        if not a.force:
+            sys.exit(f"refused: {msg}. Use --force only if you are sure.")
+        print(f"WARNING: {msg}")
+    elif verdict == "unknown":
+        print(f"WARNING: cannot tell which installed version is the {kind.upper()} firmware, so the file "
+              f"({info.version or 'version unknown'}) cannot be compared with it. Make sure it is for this model.")
+    elif verdict == "downgrade":
+        print(f"WARNING: downgrade - installed {before[field]}, file {filev}")
+    elif verdict == "same":
+        print(f"note: {before[field]} is already installed")
     print(f"target  {kind.upper()}  {n} bytes = {(n + 1023) // 1024} blocks of 1 KB")
     server = None
     if a.direct:
+        if mtu < 100:
+            sys.exit(f"refused: this Bluetooth connection has an MTU of {mtu} bytes; --direct needs at least 100 "
+                     "(1 KB blocks would take far too long). Drop --direct to let the logger download the file.")
         print("method  direct: this computer sends the file over Bluetooth (logger Modbus passthrough)")
         print("        keep the computer close to the logger; the transfer takes roughly 10-30 minutes")
     else:
@@ -421,67 +612,79 @@ async def flash_inverter(a, path: Path, info, off: dict | None) -> None:
             url = off["url"]
             print(f"method  logger: the logger downloads {url} and sends it to the inverter")
         else:
-            server = ota.RangeServer(path, port=a.port)
-            url = server.url(local_ip_towards_or_exit(ip))
+            server = _local_server(data, path.name, ip, a.port)
+            url = server.url()
             print(f"method  logger: the logger downloads the file from this computer ({url})")
-        value = ota.upgrade_value(ota.K_ARM if kind == "arm" else ota.K_DSP, url)
+        value = _upgrade_value(ota.K_ARM if kind == "arm" else ota.K_DSP, url)
         print(f"command logger param 0x50 = {value.decode()}")
     print("while updating, the inverter may stop producing power and will restart at the end;")
     print("do not switch it off. If the transfer breaks, the running firmware stays as it is.")
     if not a.yes:
+        if server:
+            server.close()
         print("dry run: nothing sent. Add --yes to start the update.")
         return
     phrase = f"FLASH {kind.upper()}"
-    if input(f"type {phrase} to continue: ").strip() != phrase:
+    if input(f"logger {device}: type {phrase} to continue: ").strip() != phrase:
         sys.exit("cancelled")
-    if a.direct:
-        t0 = time.time()
-
-        def report(i: int, total: int) -> None:
-            if i == total or i % 25 == 0:
-                el = time.time() - t0
-                print(f"  block {i}/{total}  {100 * i // total}%  {el / i * (total - i) / 60:.1f} min left", flush=True)
-        async with Logger(device, timeout=15) as lg:
-            try:
-                await inf.direct_transfer(lg, upg, kind, report)
-                print("transfer complete; the inverter checks the file")
-                await inf.wait_result(lg)
-            except inf.FlashError as e:
-                sys.exit(f"update failed: {e}")
-        print("the inverter accepted the file and restarts to install it")
-    else:
-        with (server or _Null()):
-            async with Logger(device) as lg:
-                await lg.set_params([(0x50, value)])
+    with (server or _Null()):       # the server stays up until the wait below ends
+        if a.direct:
+            await _direct(device, data, kind)
+        else:
+            await _start_upgrade(device, value)
             print("update started; the logger downloads the file and then sends it to the inverter")
-            t0, last = time.time(), -1
-            while server and server.sent < server.size and time.time() - t0 < 900:
-                await asyncio.sleep(5)
+        print("waiting for the inverter to come back with the new firmware (up to 40 minutes)...")
+        t0, last, polled, v = time.time(), -1, 0.0, None
+        while time.time() - t0 < 2400:
+            await asyncio.sleep(5)
+            el = time.time() - t0
+            if server:
                 if server.progress != last:
                     last = server.progress
                     print(f"  downloaded {last}%")
-                if time.time() - t0 > 120 and not server.requests:
+                if el > 120 and not server.requests:
                     sys.exit("the logger never contacted this computer: check Wi-Fi/firewall/IP")
-    print("waiting for the inverter to come back with the new firmware (up to 40 minutes)...")
-    t0 = time.time()
-    await asyncio.sleep(60)
-    while time.time() - t0 < 2400:
-        v = await _inverter_versions(device)
-        if v and v != before:
-            print(f"inverter versions now: {v}")
-            return
-        await asyncio.sleep(30)
-    print("versions unchanged after 40 minutes - check the inverter screen / app")
+                if server.sent < server.size and el < 900:
+                    continue
+            if el < 60 or time.time() - polled < 30:
+                continue
+            polled = time.time()
+            v = await _inverter_versions(device) or v
+            if not v:
+                continue
+            hit = field or next((k for k in VERSION_FIELDS if filev and v[k].upper()[:6] == filev), None)
+            if hit and v[hit].upper()[:6] == filev:
+                if verdict == "same":
+                    print(f"inverter versions now: {v}\n{kind.upper()} firmware is {v[hit]}, the same version "
+                          "as before, so the version cannot confirm that the update was installed")
+                else:
+                    print(f"inverter versions now: {v}\nupdate done: {kind.upper()} firmware is {v[hit]} "
+                          f"(was {before[hit]})")
+                return
+            if not field and v != before:
+                print(f"inverter versions changed: {v}\ncannot match them to the file ({info.version}); "
+                      "check the inverter screen / app")
+                return
+    if v is None:
+        sys.exit("no answer from the inverter for 40 minutes - check the inverter screen / app")
+    if v == before:
+        sys.exit(f"versions unchanged after 40 minutes ({v}): the update was not installed - "
+                 "check the inverter screen / app")
+    sys.exit(f"unexpected versions after 40 minutes: {v} (expected {kind.upper()} {filev}) - "
+             "check the inverter screen / app")
 
 
 def cmd_fw_pack(a) -> None:
-    i = fw.pack(a.payload, a.out)
+    try:
+        i = fw.pack(a.payload, a.out)
+    except (OSError, ValueError) as e:
+        sys.exit(f"cannot pack: {e}")
     print(f"{a.out}: {i.kind} {i.version} size {i.size} CRC32 {'OK' if i.crc_ok else 'BAD'}")
 
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="aohai", description=__doc__)
-    ap.add_argument("-d", "--device", help="logger name (e.g. WF12345678) or BLE address; default: nearest")
+    ap.add_argument("-d", "--device", help="logger name (e.g. WF12345678) or BLE address; default: the only logger in range")
     ap.add_argument("-t", "--timeout", type=float, default=10.0)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("scan", help="find loggers nearby")
@@ -517,6 +720,8 @@ def main(argv: list[str] | None = None) -> None:
     lgs.add_argument("tag")
     lgs.add_argument("value")
     lgs.add_argument("--yes", action="store_true")
+    lgs.add_argument("--force", action="store_true",
+                     help="allow parameters that change identity / connectivity or wipe data")
     f = sub.add_parser("fw", help="firmware files").add_subparsers(dest="fwcmd", required=True)
     fl = f.add_parser("list", help="known firmware download links")
     fl.add_argument("--cloud", action="store_true", help="also ask the HaiPower cloud for your devices")
@@ -537,6 +742,8 @@ def main(argv: list[str] | None = None) -> None:
     fs.add_argument("--port", type=int, default=0, help="port for the local download server (default: random)")
     fs.add_argument("--direct", action="store_true",
                     help="ARM only: send the file over Bluetooth from this computer instead of letting the logger download it")
+    fs.add_argument("--force", action="store_true",
+                    help="inverter: flash although the file's version family differs from the installed firmware")
     a = ap.parse_args(argv)
     try:
         _dispatch(a)
@@ -544,6 +751,15 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit(str(e))
     except KeyboardInterrupt:
         sys.exit("interrupted")
+    except asyncio.TimeoutError:
+        sys.exit("no answer from the logger (timeout)")
+    except Exception as e:
+        from .protocol import ModbusError
+        if isinstance(e, ModbusError):
+            sys.exit(f"the inverter refused the request: {e}")
+        if type(e).__module__.split(".")[0] == "bleak":
+            sys.exit(f"Bluetooth error: {e}")
+        raise
 
 
 def _dispatch(a) -> None:

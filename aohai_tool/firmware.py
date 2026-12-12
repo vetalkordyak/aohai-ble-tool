@@ -9,6 +9,7 @@ No signature. Payload kinds:
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import struct
 import zlib
@@ -44,9 +45,11 @@ def make_header(payload: bytes) -> bytes:
     return struct.pack(">IIIQ", 0, len(payload), zlib.crc32(payload) & 0xFFFFFFFF, 0)
 
 
-def inspect(path: str | Path) -> FirmwareInfo:
+def inspect(path: str | Path, data: bytes | None = None) -> FirmwareInfo:
+    """Check a file. Pass `data` to check bytes already read (path is then only used for the name)."""
     path = Path(path)
-    data = path.read_bytes()
+    if data is None:
+        data = path.read_bytes()
     notes: list[str] = []
     length, crc = parse_header(data)
     payload = data[20:]
@@ -83,13 +86,12 @@ def inspect(path: str | Path) -> FirmwareInfo:
     return FirmwareInfo(str(path), kind, version, len(data), crc_ok, length_ok, notes)
 
 
-def sha256(path: str | Path) -> str:
-    import hashlib
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def sha256(src: str | Path | bytes) -> str:
+    return hashlib.sha256(src if isinstance(src, bytes) else Path(src).read_bytes()).hexdigest()
 
 
-def official(path: str | Path, catalog: list[dict]) -> dict | None:
-    h = sha256(path)
+def official(src: str | Path | bytes, catalog: list[dict]) -> dict | None:
+    h = sha256(src)
     return next((r for r in catalog if r.get("sha256") == h), None)
 
 

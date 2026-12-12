@@ -9,11 +9,10 @@ The download uses HTTP Range requests (bytes=0-19 for the header, then bytes=20-
 from __future__ import annotations
 
 import http.server
-import os
 import re
 import socket
 import threading
-from pathlib import Path
+from urllib.parse import quote, unquote
 
 K_LOGGER, K_DSP, K_ARM = 1, 2, 3
 MAX_URL = 190  # all TLVs must fit in the first 256 bytes of the BLE frame
@@ -28,20 +27,43 @@ def upgrade_value(k: int, url: str) -> bytes:
 
 def local_ip_towards(ip: str | None) -> str:
     """Address of this computer on the interface that reaches `ip` (the logger)."""
+    if not ip or ip == "0.0.0.0":
+        raise OSError("the logger has no IP address (not connected to Wi-Fi)")
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
-        s.connect((ip or "192.168.1.1", 9))
+        s.connect((ip, 9))
         return s.getsockname()[0]
     finally:
         s.close()
 
 
-class RangeServer:
-    """Serves one file with Range support in a background thread and counts the bytes sent."""
+def parse_range(header: str | None, size: int) -> tuple[int, int] | None:
+    """Range header -> (first, last) byte, None for the whole file. ValueError: not satisfiable (416)."""
+    m = re.fullmatch(r"\s*bytes=(\d*)-(\d*)\s*", header or "")
+    if not m or not (m[1] or m[2]):
+        return None
+    if not m[1]:                                    # suffix: the last N bytes
+        if int(m[2]) == 0 or size == 0:
+            raise ValueError("range")
+        return max(0, size - int(m[2])), size - 1
+    a = int(m[1])
+    b = min(int(m[2]), size - 1) if m[2] else size - 1
+    if a >= size or b < a:
+        raise ValueError("range")
+    return a, b
 
-    def __init__(self, path: Path, host: str = "0.0.0.0", port: int = 0) -> None:
-        self.path = Path(path)
-        self.size = self.path.stat().st_size
+
+class RangeServer:
+    """Serves one file image (bytes held in memory) with Range support in a background thread.
+
+    It listens only on `host` (the address of this computer towards the logger) and counts the bytes sent.
+    """
+
+    def __init__(self, data: bytes, name: str, host: str, port: int = 0) -> None:
+        self.data = bytes(data)
+        self.name = name
+        self.host = host
+        self.size = len(self.data)
         self.sent = 0
         self.requests: list[str] = []
         server = self
@@ -52,54 +74,56 @@ class RangeServer:
 
             def do_GET(self):
                 server.requests.append(f"{self.client_address[0]} {self.headers.get('Range', '-')}")
-                if self.path.lstrip("/") != server.path.name:
+                if unquote(self.path.split("?")[0].lstrip("/")) != server.name:
                     self.send_error(404)
                     return
-                a, b = 0, server.size - 1
-                m = re.match(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
-                if m:
-                    a = int(m[1])
-                    b = min(int(m[2]), server.size - 1) if m[2] else server.size - 1
-                    self.send_response(206)
+                try:
+                    rng = parse_range(self.headers.get("Range"), server.size)
+                except ValueError:
+                    self.send_response(416)
+                    self.send_header("Content-Range", f"bytes */{server.size}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                a, b = rng or (0, server.size - 1)
+                self.send_response(206 if rng else 200)
+                if rng:
                     self.send_header("Content-Range", f"bytes {a}-{b}/{server.size}")
-                else:
-                    self.send_response(200)
-                n = b - a + 1
-                self.send_header("Content-Length", str(n))
+                self.send_header("Content-Length", str(b - a + 1))
                 self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Accept-Ranges", "bytes")
                 self.end_headers()
-                with open(server.path, "rb") as f:
-                    f.seek(a)
-                    while n > 0:
-                        chunk = f.read(min(65536, n))
-                        if not chunk:
-                            break
-                        self.wfile.write(chunk)
-                        n -= len(chunk)
-                        if a >= 20:
-                            server.sent = max(server.sent, f.tell())
+                for pos in range(a, b + 1, 65536):
+                    chunk = server.data[pos:min(pos + 65536, b + 1)]
+                    self.wfile.write(chunk)
+                    server.sent = max(server.sent, pos + len(chunk))
 
         self.httpd = http.server.ThreadingHTTPServer((host, port), Handler)
         self.port = self.httpd.server_address[1]
         self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
 
-    def url(self, ip: str) -> str:
-        return f"http://{ip}:{self.port}/{self.path.name}"
+    def url(self) -> str:
+        return f"http://{self.host}:{self.port}/{quote(self.name, safe='')}"
 
     def __enter__(self) -> "RangeServer":
         self.thread.start()
         return self
 
+    def close(self) -> None:
+        if self.thread.is_alive():
+            self.httpd.shutdown()
+        self.httpd.server_close()
+
     def __exit__(self, *exc) -> None:
-        self.httpd.shutdown()
+        self.close()
 
     @property
     def progress(self) -> int:
         return int(100 * self.sent / self.size) if self.size else 0
 
 
-def check_logger_image(path: Path) -> None:
-    payload = Path(path).read_bytes()[20:]
+def check_logger_image(data: bytes) -> None:
+    payload = data[20:]
     if payload[:1] != b"\xe9":
         raise ValueError("not an ESP32 application image")
     if payload[0x120:0x122] != b"05":

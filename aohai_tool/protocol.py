@@ -60,7 +60,11 @@ def parse_frame(logger: bytes, frame: bytes) -> tuple[int, int, bytes]:
     if len(frame) < 10:
         raise ValueError("short frame")
     n = struct.unpack(">H", frame[:2])[0]
+    if len(frame) < n + 2:
+        raise ValueError("truncated frame")
     frame = frame[: n + 2]
+    if len(frame) < 8 + 16 + 2 or (len(frame) - 10) % 16:
+        raise ValueError("bad ciphertext length")
     if struct.unpack(">H", frame[-2:])[0] != crc16(frame[:-2]):
         raise ValueError("outer CRC")
     plain = decrypt(frame[8:-2])
@@ -94,7 +98,11 @@ def write_multi_pdu(addr: int, values: list[int]) -> bytes:
 
 
 class ModbusError(Exception):
-    pass
+    """Modbus exception reply; `code` is the exception code (1 = illegal function / busy during an update)."""
+
+    def __init__(self, message: str, code: int | None = None) -> None:
+        super().__init__(message)
+        self.code = code
 
 
 def parse_modbus_reply(body: bytes) -> bytes:
@@ -104,12 +112,12 @@ def parse_modbus_reply(body: bytes) -> bytes:
     if len(f) < 5 or struct.unpack("<H", f[-2:])[0] != crc16(f[:-2]):
         raise ValueError("inner CRC")
     if f[1] & 0x80:
-        raise ModbusError(f"Modbus exception {f[2]} for function 0x{f[1] & 0x7F:02x}")
+        raise ModbusError(f"Modbus exception {f[2]} for function 0x{f[1] & 0x7F:02x}", f[2])
     return f[1:-2]
 
 
 # ---- logger parameters (func 0x18 set / 0x19 get) ---------------------------------------------
-# Tag table from firmware AA05_1012 (V1.0.1.2); see docs/PROTOCOL.md.
+# Logger parameter tags (logger firmware V1.0.1.2); see docs/PROTOCOL.md.
 LOGGER_PARAMS = {
     0x08: "serial", 0x0C: "dns1", 0x0E: "ip", 0x10: "mac", 0x11: "server", 0x12: "server_port",
     0x13: "server_backup", 0x15: "version", 0x16: "hw_version", 0x19: "netmask", 0x1A: "gateway",
@@ -118,8 +126,13 @@ LOGGER_PARAMS = {
     0x39: "wifi_password", 0x3D: "sdk", 0x4E: "region_server", 0x4F: "region_port", 0x50: "upgrade",
 }
 PARAM_BY_NAME = {v: k for k, v in LOGGER_PARAMS.items()}
-# Writing these changes connectivity, wipes data or reboots: the CLI asks for --yes explicitly.
-DANGEROUS_PARAMS = {0x08, 0x11, 0x12, 0x13, 0x20, 0x21, 0x23, 0x38, 0x39, 0x4E, 0x4F, 0x50}
+# Never sent by `aohai logger set`.
+RESERVED_PARAMS = {0x50: "reserved for `aohai flash`"}
+# Writing these changes the logger's identity or connectivity, wipes data or touches the inverter-update
+# state: `aohai logger set` asks for --force.
+FORCE_PARAMS = {0x08, 0x11, 0x12, 0x13, 0x21, 0x23, 0x24, 0x38, 0x39, 0x4E, 0x4F}
+# Everything the CLI warns about (the above + reboot).
+DANGEROUS_PARAMS = FORCE_PARAMS | {0x20} | set(RESERVED_PARAMS)
 
 
 def get_params_body(tags: list[int]) -> bytes:

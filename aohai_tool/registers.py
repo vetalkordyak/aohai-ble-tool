@@ -23,8 +23,14 @@ def find(key: str) -> dict:
         return HOLDING.get(a) or {"addr": a, "name": f"reg{a}", "scale": 1, "unit": None, "rw": "?",
                                   "min": None, "max": None, "cloud_key": None, "safety": "dangerous"}
     for r in HOLDING.values():
-        if k in (str(r["name"]).lower(), str(r.get("cloud_key") or "").lower()):
+        if k == str(r["name"]).lower():
             return r
+    hits = [r for r in HOLDING.values() if k == str(r.get("cloud_key") or "").lower()]
+    if len(hits) == 1:
+        return hits[0]
+    if hits:
+        raise KeyError(f"cloud key {key!r} covers several registers, use the name or number: "
+                       + ", ".join(f"{r['name']} ({r['addr']})" for r in hits))
     raise KeyError(f"unknown register {key!r} (see `aohai regs --all`)")
 
 
@@ -39,20 +45,35 @@ def fmt(r: dict, raw: int) -> str:
     return f"{v:g} {u}".strip() if s != 1 else f"{raw} {u}".strip()
 
 
-def check_write(addr: int, raw: int, force: bool) -> list[str]:
-    """Return problems; raises ValueError for things that are never allowed."""
+def check_write(addr: int, raw: int, force: bool, single: bool = True) -> list[str]:
+    """Return warnings; raises ValueError for a write that is refused.
+
+    single: the register is written on its own (Modbus 0x06), not as part of a multi-register write.
+    """
     if addr in BLOCKED:
         raise ValueError(f"register {addr} is blocked: {BLOCKED[addr]}")
+    if not -0x8000 <= raw <= 0xFFFF:
+        raise ValueError(f"raw value {raw} does not fit a 16-bit register (-32768..65535)")
+    notes = []
+    if single and addr & 0xFF == 0x42:
+        notes.append("the logger treats a single write to a register whose low byte is 0x42 "
+                     "(66, 322, ...) as a special command: it pauses cloud polling and reboots after 1 hour")
     r = HOLDING.get(addr)
     if r is None:
         if not force:
             raise ValueError(f"register {addr} is not in the map; use --force if you really know it")
-        return [f"register {addr} is not in the map"]
+        return notes + [f"register {addr} is not in the map"]
     if r["rw"] == "RO":
         raise ValueError(f"register {addr} ({r['name']}) is read-only")
-    if r["min"] is not None and r["max"] is not None and not r["min"] <= raw <= r["max"]:
-        raise ValueError(f"raw value {raw} outside firmware limits {r['min']}..{r['max']} for {r['name']}")
-    notes = []
+    if r["min"] is None or r["max"] is None:
+        if not force:
+            raise ValueError(f"limits unknown for register {addr} ({r['name']}): the value cannot be checked; "
+                             "use --force if you are sure it is valid")
+        notes.append("limits unknown: the value was not checked")
+    else:
+        signed = raw - 0x10000 if r["min"] < 0 and raw > 0x7FFF else raw
+        if not r["min"] <= signed <= r["max"]:
+            raise ValueError(f"raw value {raw} outside firmware limits {r['min']}..{r['max']} for {r['name']}")
     if r["safety"] == "dangerous":
         if not force:
             raise ValueError(f"register {addr} ({r['name']}) is marked dangerous; use --force to write it")
