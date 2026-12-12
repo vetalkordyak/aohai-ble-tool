@@ -382,8 +382,96 @@ def cmd_flash(a) -> None:
     if info.kind == "logger":
         asyncio.run(flash_logger(a, path, off))
         return
-    sys.exit("flash: file checks passed, but the transfer itself is not enabled yet - the update "
-             "protocol is still being verified. See docs/PROTOCOL.md.")
+    asyncio.run(flash_inverter(a, path, info, off))
+
+
+async def _inverter_versions(device: str | None) -> dict | None:
+    from .ble import Logger
+    try:
+        async with Logger(device, timeout=8) as lg:
+            return versions_from_holding(await lg.read(0, 70, holding=True))
+    except Exception:
+        return None
+
+
+async def flash_inverter(a, path: Path, info, off: dict | None) -> None:
+    import time
+    from .ble import Logger
+    from . import inverter_flash as inf, ota
+    kind = info.kind
+    if kind not in ("arm", "dsp"):
+        sys.exit(f"refused: cannot tell whether {path.name} is ARM or DSP firmware")
+    if a.direct and kind == "dsp":
+        sys.exit("refused: DSP firmware is only sent the vendor way (by the logger); drop --direct")
+    upg = path.read_bytes()
+    payload, n, _ = inf.split(upg)
+    async with Logger(a.device) as lg:
+        device = lg.name.decode()
+        before = versions_from_holding(await lg.read(0, 70, holding=True))
+        prm = await lg.get_params([0x0E])
+    ip = prm.get(0x0E, b"").decode(errors="replace") or None
+    print(f"inverter versions now: {before}")
+    print(f"target  {kind.upper()}  {n} bytes = {(n + 1023) // 1024} blocks of 1 KB")
+    server = None
+    if a.direct:
+        print("method  direct: this computer sends the file over Bluetooth (logger Modbus passthrough)")
+        print("        keep the computer close to the logger; the transfer takes roughly 10-30 minutes")
+    else:
+        if off is not None and not a.local:
+            url = off["url"]
+            print(f"method  logger: the logger downloads {url} and sends it to the inverter")
+        else:
+            server = ota.RangeServer(path, port=a.port)
+            url = server.url(local_ip_towards_or_exit(ip))
+            print(f"method  logger: the logger downloads the file from this computer ({url})")
+        value = ota.upgrade_value(ota.K_ARM if kind == "arm" else ota.K_DSP, url)
+        print(f"command logger param 0x50 = {value.decode()}")
+    print("while updating, the inverter may stop producing power and will restart at the end;")
+    print("do not switch it off. If the transfer breaks, the running firmware stays as it is.")
+    if not a.yes:
+        print("dry run: nothing sent. Add --yes to start the update.")
+        return
+    phrase = f"FLASH {kind.upper()}"
+    if input(f"type {phrase} to continue: ").strip() != phrase:
+        sys.exit("cancelled")
+    if a.direct:
+        t0 = time.time()
+
+        def report(i: int, total: int) -> None:
+            if i == total or i % 25 == 0:
+                el = time.time() - t0
+                print(f"  block {i}/{total}  {100 * i // total}%  {el / i * (total - i) / 60:.1f} min left", flush=True)
+        async with Logger(device, timeout=15) as lg:
+            try:
+                await inf.direct_transfer(lg, upg, kind, report)
+                print("transfer complete; the inverter checks the file")
+                await inf.wait_result(lg)
+            except inf.FlashError as e:
+                sys.exit(f"update failed: {e}")
+        print("the inverter accepted the file and restarts to install it")
+    else:
+        with (server or _Null()):
+            async with Logger(device) as lg:
+                await lg.set_params([(0x50, value)])
+            print("update started; the logger downloads the file and then sends it to the inverter")
+            t0, last = time.time(), -1
+            while server and server.sent < server.size and time.time() - t0 < 900:
+                await asyncio.sleep(5)
+                if server.progress != last:
+                    last = server.progress
+                    print(f"  downloaded {last}%")
+                if time.time() - t0 > 120 and not server.requests:
+                    sys.exit("the logger never contacted this computer: check Wi-Fi/firewall/IP")
+    print("waiting for the inverter to come back with the new firmware (up to 40 minutes)...")
+    t0 = time.time()
+    await asyncio.sleep(60)
+    while time.time() - t0 < 2400:
+        v = await _inverter_versions(device)
+        if v and v != before:
+            print(f"inverter versions now: {v}")
+            return
+        await asyncio.sleep(30)
+    print("versions unchanged after 40 minutes - check the inverter screen / app")
 
 
 def cmd_fw_pack(a) -> None:
@@ -447,7 +535,18 @@ def main(argv: list[str] | None = None) -> None:
     fs.add_argument("--yes", action="store_true")
     fs.add_argument("--local", action="store_true", help="serve the file from this computer even if it is official")
     fs.add_argument("--port", type=int, default=0, help="port for the local download server (default: random)")
+    fs.add_argument("--direct", action="store_true",
+                    help="ARM only: send the file over Bluetooth from this computer instead of letting the logger download it")
     a = ap.parse_args(argv)
+    try:
+        _dispatch(a)
+    except RuntimeError as e:
+        sys.exit(str(e))
+    except KeyboardInterrupt:
+        sys.exit("interrupted")
+
+
+def _dispatch(a) -> None:
     if a.cmd == "regs":
         cmd_regs(a)
         return

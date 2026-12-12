@@ -115,10 +115,28 @@ otherwise keeps running the old firmware. It restarts ~10 s after a successful u
 
 ### Inverter (ARM / DSP)
 
-The logger passes ARM and DSP files to the inverter over its serial link (Modbus with a vendor
-function `0x17`). The ARM stores the file in its external flash, checks it and installs it - into
-itself or into the DSP. The exact step-by-step sequence will be documented here once it has been
-verified; until then `aohai flash` only updates the logger.
+The logger passes ARM and DSP files to the inverter's ARM controller over its serial link using Modbus
+RTU (slave 1) and a vendor function code `0x17`. The same frames can be sent from a computer through the
+BLE passthrough (function `0x17` of the logger, section 3), which is what `aohai flash --direct` does.
+
+| Step | Request | Reply |
+| --- | --- | --- |
+| 1 select target | `06` write holding **66** = `0x0001` (ARM `.bin`) or `0x0010` (DSP `.hex`) | echo |
+| 2 size | `17 02 00 04` + u32 N | `17 02 00 02 00 00` |
+| 3 checksum | `17 03 00 04` + u32 CRC32 | `17 03 00 02 00 00` |
+| 4 erase | `17 04 00 02 00 00` | exception `97 01` while busy (repeat), then `17 04 00 02 00 00` |
+| 5 block i | `17 05` + u16 (2 + len) + u16 i + up to 1024 bytes | `17 05 00 02` + u16 i |
+| 6 end | `17 06 00 02 00 00` | `17 06 00 02 00 00` |
+| 7 result | read holding **67** | `0` while checking, `100` = accepted, `200` or more = error |
+
+All values big-endian. N and CRC32 are the header fields: the 20-byte header itself is not sent, the rest
+of the file is sent as is (for a file that carries the header twice, the inner header is part of the data).
+Block i is stored at offset i x 1024 of the ARM's external flash. After `100` the ARM restarts and installs
+the image itself (an ARM file) or programs the DSP (a DSP file). Nothing is installed unless the whole file
+arrived with a matching CRC32. The ARM rejects the sequence while it reports an initialisation fault.
+
+Holding 67 reads `90` when no update is running. The final value for a DSP update has not been confirmed.
+Writing register 66 also switches the logger into update mode for up to an hour (section 3).
 
 ## 6. Inverter registers
 
@@ -134,7 +152,7 @@ Notable holding registers:
 | 21-26 | clock: year (2 digits), month, day, hour, minute, second |
 | 47 | screen language: 0 = English, 1 = Turkish |
 | 65 | service commands: `0x01` clear statistics, `0xA0` factory settings (others erase calibration / grid code) |
-| 66 / 67 | firmware update target / progress (used by the update sequence) |
+| 66 / 67 | firmware update target (`0x0001` ARM, `0x0010` DSP) / status (`100` OK, `>= 200` error) |
 | 134 | `165` = wake the battery (BMS) |
 | 201 | flags: bit 0 = ECO (energy saving), others: auto restart after overload / over-temperature, ... |
 | 231 | logger Bluetooth enable |

@@ -16,8 +16,9 @@ No cloud, no RS-485 wiring, no soldering. Works on Linux, macOS and Windows.
   no firmware is stored in this repository)
 - update the **logger** firmware: started over BLE, the logger downloads the file itself over Wi-Fi
   (from the vendor CDN, or from a temporary server on your computer for a file you picked)
-- update the **inverter** (ARM / DSP) firmware over BLE - **not enabled yet**, the protocol is still
-  being verified
+- update the **inverter** firmware (ARM and DSP): the vendor way (the logger downloads the file and
+  passes it to the inverter), or ARM directly over Bluetooth from your computer, no Wi-Fi needed
+  - *not yet tried on a real inverter, see below*
 
 > [!CAUTION]
 > **USE ENTIRELY AT YOUR OWN RISK. THE AUTHOR ACCEPTS NO RESPONSIBILITY OR LIABILITY FOR ANY DAMAGE,
@@ -77,7 +78,18 @@ aohai fw pack my_image.bin out.bin # add the upgrade header to an image you buil
 aohai flash AA05_1012              # logger update: dry run, shows the command it would send
 aohai flash AA05_1012 --yes        # the logger downloads the official file from the vendor CDN
 aohai flash ./my_logger.bin --unofficial --yes   # served from this computer (HTTP Range server)
+
+aohai flash ADBA04                 # inverter ARM update: dry run, shows versions, method and plan
+aohai flash ADBA04 --yes           # the logger downloads the file and sends it to the inverter
+aohai flash ADBA03 --direct --yes  # ARM only: send the file block by block over Bluetooth
+aohai flash DAAA17 --yes           # DSP (power stage): official files only, always via the logger
 ```
+
+An inverter update asks you to type `FLASH ARM` / `FLASH DSP` before it starts. The inverter installs
+nothing unless the whole file arrived and its CRC32 matches, so an interrupted transfer leaves the running
+firmware untouched; at the end the inverter restarts by itself. The inverter update sequence has been
+checked against the firmware but **not yet on a real inverter** - start with the logger, and keep the
+official files at hand.
 
 Every `flash` first checks the file: header, length, CRC32, firmware type and target, and whether it is a
 known official release (SHA-256). Unofficial files need `--unofficial`; unofficial DSP (power stage)
