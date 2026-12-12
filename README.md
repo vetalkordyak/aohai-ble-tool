@@ -20,6 +20,17 @@ No cloud, no RS-485 wiring, no soldering. Works on Linux, macOS and Windows.
   passes it to the inverter), or ARM directly over Bluetooth from your computer, no Wi-Fi needed
   - *not yet tried on a real inverter, see below*
 
+> [!WARNING]
+> **Security: the stock logger's Bluetooth has no protection.** Every logger uses the same built-in
+> encryption key and there is no pairing or PIN. While the logger's Bluetooth is enabled, **anyone within
+> radio range (typically 10-50 m) can read the inverter and change its settings - even switch it off or
+> start a firmware update - without any password or account.** This is a flaw of the vendor's logger, not
+> something this project adds; but this project works through it, and keeping Bluetooth enabled for it
+> keeps the door open.
+> Reduce the risk: enable Bluetooth only when you need it (the logger switches it off after ~30 minutes
+> without traffic), and do not leave it on in places where strangers can get close (apartment blocks,
+> street-side installations). The vendor is being notified.
+
 > [!CAUTION]
 > **USE ENTIRELY AT YOUR OWN RISK. THE AUTHOR ACCEPTS NO RESPONSIBILITY OR LIABILITY FOR ANY DAMAGE,
 > LOSS OR CONSEQUENCES OF ANY KIND IF SOMETHING GOES WRONG.**
