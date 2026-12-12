@@ -29,7 +29,7 @@ No cloud, no RS-485 wiring, no soldering. Works on Linux, macOS and Windows.
 > keeps the door open.
 > Reduce the risk: enable Bluetooth only when you need it (the logger switches it off after ~30 minutes
 > without traffic), and do not leave it on in places where strangers can get close (apartment blocks,
-> street-side installations). The vendor is being notified.
+> street-side installations). The vendor was notified in December 2026.
 
 > [!CAUTION]
 > **USE ENTIRELY AT YOUR OWN RISK. THE AUTHOR ACCEPTS NO RESPONSIBILITY OR LIABILITY FOR ANY DAMAGE,
