@@ -15,9 +15,16 @@ not been checked on a real device yet.
 | Replies | notifications on `0xFF01`, split into MTU-3 chunks; reassemble by the length field |
 | Max frame | 0x600 bytes |
 
-Bluetooth is switched on by inverter holding register **231** (`1` = enable). The logger resets the
-low byte after it has started, so "enable" has to be written again after a reboot. It switches itself
-off after ~30 min without traffic.
+Bluetooth is controlled by inverter holding register **231**. Observed on logger firmware `AA05_1012`
+(December 2026, written through the cloud):
+
+- the register reads `0x0001` while Bluetooth is on and `0x0000` after it was switched off;
+- writing `0` switches Bluetooth off within about a minute;
+- writing `1` after `0` switches it back on; the logger advertises again within about a minute.
+
+The logger reacts to the change from 0 to 1, as the app's *Bluetooth Enabled → Set* does. Bluetooth also
+stops after ~30 min without traffic and after a logger restart, and the register may still read `1` then
+*(unconfirmed)*: to switch it back on, write `0`, wait a few seconds, then write `1`.
 
 ## 2. Frame
 
@@ -159,7 +166,7 @@ Notable holding registers:
 | 66 / 67 | firmware update target (`0x0001` ARM, `0x0010` DSP) / status (`100` OK, `>= 200` error) |
 | 134 | `165` = wake the battery (BMS) |
 | 201 | flags: bit 0 = ECO (energy saving), others: auto restart after overload / over-temperature, ... |
-| 231 | logger Bluetooth enable |
+| 231 | logger Bluetooth: `1` = on, `0` = off (see section 1) |
 | 3000-3016 | time-of-use periods *(unconfirmed)* |
 | 5000-5008 | remote EMS control *(unconfirmed)* |
 
