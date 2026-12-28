@@ -134,19 +134,41 @@ BLE passthrough (function `0x17` of the logger, section 3), which is what `aohai
 | 4 erase | `17 04 00 02 00 00` | exception `97 01` or no answer while busy (repeat), then `17 04 00 02 00 00` |
 | 5 block i | `17 05` + u16 (2 + len) + u16 i + up to 1024 bytes | `17 05 00 02` + u16 i; exception `97 01`: send the block again |
 | 6 end | `17 06 00 02 00 00` (send it once) | `17 06 00 02 00 00` |
-| 7 result | read holding **67** | `0` while checking (~6 s), `100` = accepted, `200` or more = error |
+| 7 result | read holding **67** | `0` while checking, DSP only: `1`..`99` % while programming the DSP, `100` = done, `201`..`211` = error |
 
 All values big-endian. N and CRC32 are the header fields: the 20-byte header itself is not sent, the rest
 of the file is sent as is (for a file that carries the header twice, the inner header is part of the data).
-Block i is stored at offset i x 1024 of the ARM's external flash. After `100` the ARM restarts and installs
-the image itself (an ARM file) or programs the DSP (a DSP file). Nothing is installed unless the whole file
+Block i is stored at offset i x 1024 of the ARM's external flash. For an ARM file the ARM restarts after `100`
+and installs the image itself; for a DSP file it programs the DSP first (progress in holding 67) and
+shows `100` when done. Nothing is installed unless the whole file
 arrived with a matching CRC32. The ARM rejects the sequence while it reports an initialisation fault.
 
 Sending a block again is harmless. Holding 67 reads `90` when no update is running. After `end` it reads
 `0` for about 6 seconds, then `100` only for a moment before the ARM resets itself, so a reader can miss
 `100`: no answer (or `90` again) after `0` means the ARM is most likely restarting to install the file -
-do not power the inverter off, compare the firmware versions afterwards. The final value for a DSP update
-has not been confirmed.
+do not power the inverter off, compare the firmware versions afterwards.
+
+A DSP update (observed, 341 blocks): `0` for a few seconds, then `8`, `19`, `31` ... `99` and `100` after
+about 95 s; the inverter then reports the new DSP version. During this `90` is progress, not "idle".
+
+Error codes in holding 67 (names as the HaiPower app shows them):
+
+| Code | Meaning |
+| --- | --- |
+| 201 | file CRC error |
+| 202 | wrong file type / model |
+| 203 | could not stop normal communication |
+| 204 | bad file information |
+| 205 | update handshake failed |
+| 206 | erasing the chip failed |
+| 207 | sending the start address failed |
+| 208 | sending the update file failed |
+| 209 | sending the file CRC failed |
+| 210 | sending the update completion failed |
+| 211 | update timeout |
+
+The HaiPower app's "Local upgrade" sends this same sequence over Bluetooth (DSP `.hex` files first, then
+ARM) and polls holding 67 the same way.
 Writing register 66 also switches the logger into update mode for up to an hour (section 3).
 
 ## 6. Inverter registers
@@ -163,7 +185,7 @@ Notable holding registers:
 | 21-26 | clock: year (2 digits), month, day, hour, minute, second |
 | 47 | screen language: 0 = English, 1 = Turkish |
 | 65 | service commands: `0x01` clear statistics, `0xA0` factory settings (others erase calibration / grid code) |
-| 66 / 67 | firmware update target (`0x0001` ARM, `0x0010` DSP) / status (`100` OK, `>= 200` error) |
+| 66 / 67 | firmware update target (`0x0001` ARM, `0x0010` DSP) / status (`90` idle, `0`..`99` progress, `100` OK, `201`..`211` error) |
 | 134 | `165` = wake the battery (BMS) |
 | 201 | flags: bit 0 = ECO (energy saving), others: auto restart after overload / over-temperature, ... |
 | 231 | logger Bluetooth: `1` = on, `0` = off (see section 1) |
