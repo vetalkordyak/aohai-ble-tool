@@ -5,7 +5,6 @@ checks as Bluetooth writes (see cli.py).
 """
 from __future__ import annotations
 
-import base64
 import hashlib
 import json
 import struct
@@ -31,15 +30,17 @@ class Cloud:
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": "aohai-ble-tool", "Accept": "application/json",
                                "Referer": self.base + "/"})
-        self.s.get(self.base + "/auth/getCode", timeout=15).raise_for_status()
-        jwt = self.s.cookies.get("cookie_check_code")
-        if not jwt:
-            raise CloudError("login failed: no session cookie")
-        code = json.loads(base64.urlsafe_b64decode(jwt.split(".")[1] + "=="))["user_id"]
-        r = self.s.post(self.base + "/auth/doLogin", timeout=15, data={
-            "code": str(code), "userName": user, "password": self._pw_md5}).json()
+        # Same login as the HaiPower app: the session token comes back in the "auth_token" reply header
+        # and is sent as the AUTH_USER_TOKEN cookie afterwards.
+        resp = self.s.post(self.base + "/auth/appLogin", timeout=15, data={"userName": user, "password": self._pw_md5})
+        resp.raise_for_status()
+        r = resp.json()
         if r.get("code") != 200:
             raise CloudError(f"login failed: {r.get('msg')}")
+        token = resp.headers.get("auth_token")
+        if not token or not isinstance(r.get("data"), dict):
+            raise CloudError("login failed: unexpected answer")
+        self.s.cookies.set("AUTH_USER_TOKEN", token, domain=self.base.split("://", 1)[1].split("/")[0], path="/")
         self.account_id = r["data"]["id"]
         self.s.headers["system_hid"] = str(self.account_id)
 

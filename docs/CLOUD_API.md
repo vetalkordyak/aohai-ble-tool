@@ -19,13 +19,19 @@ All endpoints below are relative to the server.
 
 ## Login
 
-1. `GET /auth/getCode` sets the cookie `cookie_check_code`, a JWT whose payload contains `user_id`.
-   (It is also the CAPTCHA image of the web login; the numeric value is what the login expects.)
-2. `FORM /auth/doLogin` with `code` = that `user_id`, `userName`, `password` = **lowercase hex MD5 of the
-   password**. The session continues with the same cookies.
-3. Send header `system_hid: <data.id from the login reply>` on every following request.
+The tool logs in the same way as the HaiPower app:
 
-Other auth endpoints (portal only): `/auth/lanList`, `/auth/countryList2`, `/auth/getEmailCode`,
+1. `FORM /auth/appLogin` with `userName` and `password` = **lowercase hex MD5 of the password**. The reply
+   carries the session token in the response header `auth_token`, and `data.id` (account id).
+2. Send the token as the cookie `AUTH_USER_TOKEN=<token>` and the header `system_hid: <data.id>` on every
+   following request. An answer with `code` 401 or 501 means the session has ended: log in again.
+
+A wrong password is answered with the number of remaining attempts, so do not retry a rejected login in a loop.
+
+The web portal uses `/auth/getCode` (CAPTCHA image) + `/auth/doLogin` with the typed CAPTCHA characters
+in `code`; the tool does not use that login.
+
+Other auth endpoints: `/auth/lanList`, `/auth/countryList2`, `/auth/getEmailCode`,
 `/auth/getPhoneCode`, `/auth/rege` / `/auth/regp` (register by e-mail / phone), `/auth/resetEmail`,
 `/auth/resetPhone`, `/auth/clear` (delete account), `/auth/doWebLogin1` (demo plant login).
 
