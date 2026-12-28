@@ -19,7 +19,7 @@ No cloud, no RS-485 wiring, no soldering. Works on Linux, macOS and Windows.
 - update the **inverter** firmware (ARM and DSP): the vendor way (the logger downloads the file and
   passes it to the inverter), or directly over Bluetooth from your computer, no Wi-Fi needed
   (the same sequence the HaiPower app's "Local upgrade" uses)
-  - DSP update over Bluetooth (`--direct`) confirmed on a real inverter, see below
+  - ARM and DSP updates over Bluetooth (`--direct`) confirmed on a real inverter, see below
 
 > [!WARNING]
 > **Security: the stock logger's Bluetooth has no protection.** Every logger uses the same built-in
@@ -106,10 +106,11 @@ running firmware untouched; the logger then stays in update mode (no data for th
 until it reboots itself within an hour, or at once with `aohai logger set reboot 1 --yes`. At the end the
 inverter restarts by itself: the "accepted" status is visible only for a moment, so if the tool misses it,
 it says so, tells you not to power the inverter off and compares the firmware versions afterwards. It
-reports success only when the inverter shows the version of the file. A DSP update with `--direct` has
-been done on a real AO-6KSL-G3 (official DAAA17 -> DAAA18, about 5 minutes for the transfer and 1.5 minutes
-for programming the DSP, with the progress shown). The other paths are less tested: keep the official files
-at hand.
+reports success only when the inverter shows the version of the file. Both updates have been done with
+`--direct` on a real AO-6KSL-G3: DSP DAAA17 -> DAAA18 (about 5 minutes for the transfer, 1.5 minutes for
+programming the DSP) and then ARM ADBA04 -> ADBA06 (about 20 minutes for the transfer, 1 minute for the
+restart), with the progress shown. Make a `backup` first and compare it afterwards: a new firmware can add
+settings or change defaults. The logger-download path is less tested: keep the official files at hand.
 
 Every `flash` first checks the file: header, length, CRC32, firmware type and target, and whether it is a
 known official release (SHA-256). Unofficial files need `--unofficial` (and, for the logger, typing
