@@ -186,11 +186,49 @@ Notable holding registers:
 | 47 | screen language: 0 = English, 1 = Turkish |
 | 65 | service commands: `0x01` clear statistics, `0xA0` factory settings (others erase calibration / grid code) |
 | 66 / 67 | firmware update target (`0x0001` ARM, `0x0010` DSP) / status (`90` idle, `0`..`99` progress, `100` OK, `201`..`211` error) |
+| 96 | CT check / calibration: `1` calibrate, `2` check, `255` reset (also clears 540) |
+| 99 | inverter function: `0` open, `1` close (not kept after a restart) |
+| 117 | forced EPS (off-grid output forced on): `0` / `1` |
+| 132 | battery-related value, 48.00..59.20 V (0.01 V) accepted, but the firmware does not use it; reset at start-up to its default when out of range (default 400 with ADBA04, 300 with ADBA06, which is why it changes after the update) |
 | 134 | `165` = wake the battery (BMS) |
 | 201 | flags: bit 0 = ECO (energy saving), others: auto restart after overload / over-temperature, ... |
+| 227 / 228 | Smart Load recovery voltage (0.1 V) / SOC (%), new in ADBA06 (defaults 48.0 V / 60 %) |
 | 231 | logger Bluetooth: `1` = on, `0` = off (see section 1) |
+| 536 | `1` = clear the active fault (one-shot) |
+| 540 | CT calibration result, reported by the DSP |
 | 3000-3016 | time-of-use periods *(unconfirmed)* |
 | 5000-5008 | remote EMS control *(unconfirmed)* |
+| 6003-6032 | two factory identifier strings (ADBA06 widened them; they may read as `0xFFFF` after the update) |
+
+ADBA06 also accepts writes to 112 (a 0/1 flag passed to the DSP, meaning unknown), 6034 and 6037 (unknown)
+and 10022-10026 (DSP test words: do not write). 114 and 10002-10005 are no longer writable.
+
+### Cooling fans
+
+The fans are run by the DSP (power stage), not by the ARM. Nothing about them can be set over Modbus:
+there is no register for a fan mode, curve or threshold. Input register 106 (`fan_speed`) is never filled
+and always reads 0. The heatsink temperatures are input registers 10 (inverter), 11 (boost IPM) and
+12 (LLC), in 0.1 °C.
+
+Behaviour of the official DSP firmware DAAA17 / DAAA18 (times are approximate):
+
+| Hottest heatsink | Fan speed |
+| --- | --- |
+| below 25 °C | off |
+| 25-35 °C | 30 % for about 1 minute, then off for about 5 minutes, repeating |
+| 35-60 °C | 30 % at 35 °C rising linearly to 100 % at 60 °C (+2.8 % per °C) |
+| above 60 °C | 100 % |
+
+- The fans may run while the inverter is working, and always above 50 °C (until it is below 40 °C) or
+  while a fan fault is active. This is why they can spin at zero load: an idle inverter still warms its
+  heatsinks.
+- New in DAAA18: a load above 50 % of the rated power for about 5 minutes keeps the fans at 30 % or more
+  at any temperature, until the load stays below 40 % for about 5 minutes. With DAAA17 the fans stayed off
+  below 25 °C whatever the load.
+- The two fans start about 5 seconds apart.
+- A fan failure is reported by an alarm line from each fan (there is no speed sensor), checked only above
+  50 % speed. An alarm held for about 25 seconds raises the fan fault ("Fan Abnormal" on the screen and in
+  the app); about 5 seconds without it clears the fault.
 
 ## 7. Local network access
 
