@@ -602,11 +602,15 @@ def cmd_flash(a) -> None:
     asyncio.run(flash_inverter(a, path, data, info, off))
 
 
-async def _inverter_versions(device: str | None) -> dict | None:
+async def _inverter_versions(device: str | None, status: dict | None = None) -> dict | None:
+    """Firmware versions over BLE, or None. If `status` is given, holding 67 (update status) is stored in it."""
     from .ble import Logger
     try:
         async with Logger(device, timeout=8) as lg:
-            return versions_from_holding(await lg.read(0, 70, holding=True))
+            h = await lg.read(0, 70, holding=True)
+            if status is not None:
+                status["reg67"] = h[67]
+            return versions_from_holding(h)
     except Exception:
         return None
 
@@ -629,9 +633,10 @@ async def _direct(device: str, upg: bytes, kind: str) -> None:
     t0 = time.time()
 
     def report(i: int, total: int) -> None:
-        if i == total or i % 25 == 0:
+        if i == total or i % 10 == 0:
             el = time.time() - t0
-            print(f"  block {i}/{total}  {100 * i // total}%  {el / i * (total - i) / 60:.1f} min left", flush=True)
+            print(f"  sent block {i}/{total}  {100 * i // total}%  {i / el:.1f} KB/s  "
+                  f"{el / i * (total - i) / 60:.1f} min left", flush=True)
 
     stage = "connect"
     try:
@@ -641,7 +646,9 @@ async def _direct(device: str, upg: bytes, kind: str) -> None:
             stage = "result"                    # from here on the inverter may be installing
             await inf.send_end(lg)
             print("transfer complete; the inverter checks the file")
-            status = await inf.wait_result(lg)
+            if kind == "dsp":
+                print("the ARM checks the file and then programs the DSP (power stage); this takes a few minutes")
+            status = await inf.wait_result(lg, kind=kind)
     except (KeyboardInterrupt, asyncio.CancelledError):
         print("\ninterrupted. " + (UNTOUCHED if stage != "result" else RESTARTING), file=sys.stderr)
         raise
@@ -667,13 +674,14 @@ async def flash_inverter(a, path: Path, data: bytes, info, off: dict | None) -> 
     kind = info.kind
     if kind not in ("arm", "dsp"):
         sys.exit(f"refused: cannot tell whether {path.name} is ARM or DSP firmware")
-    if a.direct and kind == "dsp":
-        sys.exit("refused: DSP firmware is only sent the vendor way (by the logger); drop --direct")
     _, n, _ = inf.split(data)
     async with Logger(a.device) as lg:
         device, mtu = lg.name.decode(), lg.mtu
         before = versions_from_holding(await lg.read(0, 70, holding=True))
-        prm = await lg.get_params([0x0E])
+        try:    # the logger IP is only needed when this computer serves the file
+            prm = await asyncio.wait_for(lg.get_params([0x0E]), 10)
+        except asyncio.TimeoutError:
+            prm = {}
     ip = prm.get(0x0E, b"").decode(errors="replace") or None
     print(f"logger  {device}")
     print(f"inverter versions now: {before}")
@@ -743,7 +751,19 @@ async def flash_inverter(a, path: Path, data: bytes, info, off: dict | None) -> 
             if el < 60 or time.time() - polled < 30:
                 continue
             polled = time.time()
-            v = await _inverter_versions(device) or v
+            st: dict = {}
+            nv = await _inverter_versions(device, st)
+            if nv is None:
+                print(f"  [{el / 60:.0f} min] no answer over Bluetooth: the logger is busy "
+                      "(sending the file to the inverter) or the inverter is restarting", flush=True)
+            else:
+                r = st.get("reg67")
+                txt = ("idle - the logger is still downloading the file, or nothing was sent yet"
+                       if r == inf.ST_IDLE else inf.describe(r) if r >= inf.ST_ERROR else f"{r}")
+                print(f"  [{el / 60:.0f} min] inverter answers, update status (reg 67) = {r}: {txt}", flush=True)
+                if r >= inf.ST_ERROR:
+                    sys.exit(f"the inverter rejected the file: {inf.describe(r)}; the old firmware keeps running")
+            v = nv or v
             if not v:
                 continue
             hit = field or next((k for k in VERSION_FIELDS if filev and v[k].upper()[:6] == filev), None)
@@ -835,7 +855,7 @@ def main(argv: list[str] | None = None) -> None:
     fs.add_argument("--local", action="store_true", help="serve the file from this computer even if it is official")
     fs.add_argument("--port", type=int, default=0, help="port for the local download server (default: random)")
     fs.add_argument("--direct", action="store_true",
-                    help="ARM only: send the file over Bluetooth from this computer instead of letting the logger download it")
+                    help="send the file over Bluetooth from this computer (as the HaiPower app does) instead of letting the logger download it")
     fs.add_argument("--force", action="store_true",
                     help="inverter: flash although the file's version family differs from the installed firmware")
     cl = sub.add_parser("cloud", help="the same through the HaiPower cloud (needs your account)")

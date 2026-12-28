@@ -232,3 +232,60 @@ if __name__ == "__main__":
             fn()
             print("ok  ", name)
     print("ok")
+
+
+class FakeDSP(FakeARM):
+    """After the CRC check the ARM programs the DSP: holding 67 climbs 10, 20 ... 90, then `final`."""
+
+    def __init__(self, final=100, **kw):
+        super().__init__(busy=0, drop=0, **kw)
+        self.final, self.steps = final, None
+
+    async def modbus(self, pdu):
+        if pdu[0] != 0x03:
+            return await super().modbus(pdu)
+        if self.reg67 == 0 and self.steps is None:
+            self.polls += 1
+            if self.polls > 3:
+                self.steps = list(range(10, 100, 10)) + [self.final]
+        elif self.steps is not None:
+            if not self.steps:
+                raise asyncio.TimeoutError()        # final None: the ARM went silent after 90
+            nxt = self.steps.pop(0)
+            if nxt is None:
+                raise asyncio.TimeoutError()
+            self.reg67 = nxt
+        return bytes([3, 2]) + struct.pack(">H", self.reg67)
+
+
+def test_dsp_progress_to_ok():
+    dsp = FakeDSP()
+    upg, payload = make(5000)
+    asyncio.run(inf.direct_transfer(dsp, upg, "dsp"))
+    assert dsp.target == 0x0010
+    assert asyncio.run(inf.wait_result(dsp, kind="dsp")) == "ok"   # 90 on the way is progress, not idle
+
+
+def test_dsp_error_is_described():
+    dsp = FakeDSP(final=205)
+    upg, _ = make(3000)
+    asyncio.run(inf.direct_transfer(dsp, upg, "dsp"))
+    try:
+        asyncio.run(inf.wait_result(dsp, kind="dsp"))
+    except inf.FlashError as e:
+        assert "handshake" in str(e)
+    else:
+        raise AssertionError("no error")
+
+
+def test_dsp_silence_is_unknown():
+    dsp = FakeDSP(final=None)
+    upg, _ = make(3000)
+    asyncio.run(inf.direct_transfer(dsp, upg, "dsp"))
+    assert asyncio.run(inf.wait_result(dsp, kind="dsp", timeout=5, quiet=0.2)) == "unknown"
+
+
+def test_error_table():
+    assert inf.describe(201) == "error 201: file CRC error"
+    assert inf.describe(211).endswith("update timeout")
+    assert "unknown" in inf.describe(250)

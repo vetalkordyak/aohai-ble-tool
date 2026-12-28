@@ -3,6 +3,17 @@
   "firmware": [
     {
       "kind": "arm",
+      "version": "ADBA06",
+      "models": [
+        "AO-6KSL-G3"
+      ],
+      "url": "https://hkcos.aohaidigitalpower.com/5585/UPG_ARM_ADBA06.bin",
+      "size": 1933012,
+      "sha256": "de84a9d5c00274ff553ca59ce0b573420102532783d10ca515a4865598d8bd13",
+      "note": "2026-12-22 release, offered by the cloud as an ARM + DSP pair"
+    },
+    {
+      "kind": "arm",
       "version": "ADBA04",
       "models": [
         "AO-6KSL-G3"
@@ -21,6 +32,17 @@
       "size": 1782132,
       "sha256": "b3659193179725f1693b71f005c7931c7cce4b49a1d61cea65fcaffc35be9f34",
       "note": "older release (2026-09); the file carries the 20-byte header twice"
+    },
+    {
+      "kind": "dsp",
+      "version": "DAAA18",
+      "models": [
+        "AO-6KSL-G3"
+      ],
+      "url": "https://hkcos.aohaidigitalpower.com/5585/UPG_DSP_DAAA18.hex",
+      "size": 348264,
+      "sha256": "a45ad1f98b306d64beedd3563e557901343f656f3d5c6673d1205f839edcf18c",
+      "note": "2026-12-22 release, offered by the cloud as an ARM + DSP pair"
     },
     {
       "kind": "dsp",

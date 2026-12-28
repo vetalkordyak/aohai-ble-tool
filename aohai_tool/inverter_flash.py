@@ -15,7 +15,10 @@ Sequence (slave 1):
   FC 0x17 cmd 6  00 00            end (sent exactly once)
   replies: 17 <cmd> 00 02 00 00, for blocks 17 05 00 02 <i>
   holding 67: 90 when idle, 0 for a few seconds while the ARM checks the CRC, then 100 for a moment (OK)
-  and the ARM restarts to install; >= 200 is an error.
+  and the ARM restarts to install; >= 200 is an error (codes in ERRORS).
+  For DSP the ARM then programs the power-stage processor and holding 67 counts 0..99 (percent) before 100.
+The HaiPower app's "Local upgrade" sends this same sequence over Bluetooth (DSP .hex files first, then ARM)
+and treats holding 67 the same way: < 100 progress, 100 done, 201..211 the errors below.
 Nothing is installed unless the whole file arrived and its CRC32 matches: an interrupted transfer leaves
 the running firmware untouched.
 """
@@ -37,8 +40,28 @@ ERASE_WAIT = 300.0
 ST_IDLE, ST_CHECKING, ST_OK, ST_ERROR = 90, 0, 100, 200
 
 
+# holding 67 error codes, with the meaning the HaiPower app shows for them
+ERRORS = {
+    201: "file CRC error",
+    202: "wrong file type / model",
+    203: "could not stop normal communication",
+    204: "bad file information",
+    205: "update handshake failed",
+    206: "erasing the chip failed",
+    207: "sending the start address failed",
+    208: "sending the update file failed",
+    209: "sending the file CRC failed",
+    210: "sending the update completion failed",
+    211: "update timeout",
+}
+
+
 class FlashError(RuntimeError):
     pass
+
+
+def describe(v: int) -> str:
+    return f"error {v}: {ERRORS.get(v, 'unknown error')}"
 
 
 def split(upg: bytes) -> tuple[bytes, int, int]:
@@ -134,15 +157,23 @@ async def direct_transfer(lg, upg: bytes, kind: str, report: Callable[[int, int]
         await send_end(lg)
 
 
-async def wait_result(lg, timeout: float = 90.0, quiet: float = 8.0, pause: float = 0.3) -> str:
+async def wait_result(lg, timeout: float | None = None, quiet: float | None = None, pause: float = 0.3,
+                      kind: str = "arm") -> str:
     """Poll holding 67 right after `end`.
 
-    "ok"       100 was seen: the ARM accepted the file and restarts to install it.
+    "ok"       100 was seen: the ARM accepted the file and restarts (ARM) or finished programming the DSP.
     "unknown"  no 100 and no error code: the ARM stopped answering, reads 90 again or never showed a result.
-               100 is only visible for a moment, so the inverter is probably restarting to install the file:
-               do NOT power it off; compare the firmware versions afterwards.
+               100 may be visible only for a moment, so the inverter is probably restarting to install the
+               file: do NOT power it off; compare the firmware versions afterwards.
     Raises FlashError only for an error code (>= 200): the file was rejected, the old firmware keeps running.
+
+    ARM: 0 while the CRC is checked (a few seconds), then 100 and a restart.
+    DSP: after the CRC check the ARM programs the DSP and reports 1..99 % on the way, so 90 is not "idle"
+    there and the wait is much longer.
     """
+    dsp = kind == "dsp"
+    timeout = timeout if timeout is not None else (1200.0 if dsp else 90.0)
+    quiet = quiet if quiet is not None else (60.0 if dsp else 8.0)
     old = getattr(lg, "timeout", None)
     if old is not None:
         lg.timeout = min(old, 2.0)
@@ -158,15 +189,25 @@ async def wait_result(lg, timeout: float = 90.0, quiet: float = 8.0, pause: floa
             if v is not None:
                 last_answer = now
                 if v != last:
-                    print(f"  inverter status (reg {REG_PROGRESS}) = {v}")
+                    if v >= ST_ERROR:
+                        txt = describe(v)
+                    elif v == ST_OK:
+                        txt = "done"
+                    elif v == ST_CHECKING and checking_since is None:
+                        txt = "checking the file"
+                    elif dsp and checking_since is not None:
+                        txt = f"programming the DSP {v}%"
+                    else:
+                        txt = "idle" if v == ST_IDLE else f"{v}%"
+                    print(f"  inverter status (reg {REG_PROGRESS}) = {v}  {txt}  [{now - t0:.0f} s]", flush=True)
                     last = v
                 if v == ST_OK:
                     return "ok"
                 if v >= ST_ERROR:
-                    raise FlashError(f"inverter reported error {v} (file rejected; the old firmware keeps running)")
+                    raise FlashError(f"inverter reported {describe(v)} (file rejected; the old firmware keeps running)")
                 if v == ST_CHECKING and checking_since is None:
                     checking_since = now
-                elif v != ST_CHECKING and checking_since is not None:
+                elif not dsp and v != ST_CHECKING and checking_since is not None:
                     return "unknown"       # was checking, now idle again: 100 was missed
             elif checking_since is not None and now - max(last_answer, checking_since) >= quiet:
                 return "unknown"           # was checking, then silence: restarting

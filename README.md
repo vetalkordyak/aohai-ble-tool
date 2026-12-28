@@ -17,8 +17,9 @@ No cloud, no RS-485 wiring, no soldering. Works on Linux, macOS and Windows.
 - update the **logger** firmware: started over BLE, the logger downloads the file itself over Wi-Fi
   (from the vendor CDN, or from a temporary server on your computer for a file you picked)
 - update the **inverter** firmware (ARM and DSP): the vendor way (the logger downloads the file and
-  passes it to the inverter), or ARM directly over Bluetooth from your computer, no Wi-Fi needed
-  - *not yet tried on a real inverter, see below*
+  passes it to the inverter), or directly over Bluetooth from your computer, no Wi-Fi needed
+  (the same sequence the HaiPower app's "Local upgrade" uses)
+  - DSP update over Bluetooth (`--direct`) confirmed on a real inverter, see below
 
 > [!WARNING]
 > **Security: the stock logger's Bluetooth has no protection.** Every logger uses the same built-in
@@ -93,8 +94,8 @@ aohai flash ./my_logger.bin --unofficial --yes   # served from this computer; as
 
 aohai flash ADBA04                 # inverter ARM update: dry run, shows versions, method and plan
 aohai flash ADBA04 --yes           # the logger downloads the file and sends it to the inverter
-aohai flash ADBA03 --direct --yes  # ARM only: send the file block by block over Bluetooth
-aohai flash DAAA17 --yes           # DSP (power stage): official files only, always via the logger
+aohai flash ADBA03 --direct --yes  # send the file block by block over Bluetooth, with progress
+aohai flash DAAA17 --yes           # DSP (power stage): official files only (via the logger, or --direct)
 ```
 
 An inverter update shows the logger name and asks you to type `FLASH ARM` / `FLASH DSP` before it starts.
@@ -105,8 +106,10 @@ running firmware untouched; the logger then stays in update mode (no data for th
 until it reboots itself within an hour, or at once with `aohai logger set reboot 1 --yes`. At the end the
 inverter restarts by itself: the "accepted" status is visible only for a moment, so if the tool misses it,
 it says so, tells you not to power the inverter off and compares the firmware versions afterwards. It
-reports success only when the inverter shows the version of the file. The inverter update sequence has
-**not been tried on a real inverter yet** - start with the logger, and keep the official files at hand.
+reports success only when the inverter shows the version of the file. A DSP update with `--direct` has
+been done on a real AO-6KSL-G3 (official DAAA17 -> DAAA18, about 5 minutes for the transfer and 1.5 minutes
+for programming the DSP, with the progress shown). The other paths are less tested: keep the official files
+at hand.
 
 Every `flash` first checks the file: header, length, CRC32, firmware type and target, and whether it is a
 known official release (SHA-256). Unofficial files need `--unofficial` (and, for the logger, typing
