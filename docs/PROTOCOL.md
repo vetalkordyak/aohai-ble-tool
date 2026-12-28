@@ -188,19 +188,19 @@ Notable holding registers:
 | 66 / 67 | firmware update target (`0x0001` ARM, `0x0010` DSP) / status (`90` idle, `0`..`99` progress, `100` OK, `201`..`211` error) |
 | 96 | CT check / calibration: `1` calibrate, `2` check, `255` reset (also clears 540) |
 | 99 | inverter function: `0` open, `1` close (not kept after a restart) |
-| 117 | forced EPS (off-grid output forced on): `0` / `1` |
+| 117 | forced EPS (off-grid output forced on): `0` / `1`; takes effect only with DSP DAAA18 or later (DAAA17 ignores it) |
 | 132 | battery-related value, 48.00..59.20 V (0.01 V) accepted, but the firmware does not use it; reset at start-up to its default when out of range (default 400 with ADBA04, 300 with ADBA06, which is why it changes after the update) |
 | 134 | `165` = wake the battery (BMS) |
 | 201 | flags: bit 0 = ECO (energy saving), others: auto restart after overload / over-temperature, ... |
 | 227 / 228 | Smart Load recovery voltage (0.1 V) / SOC (%), new in ADBA06 (defaults 48.0 V / 60 %) |
 | 231 | logger Bluetooth: `1` = on, `0` = off (see section 1) |
-| 536 | `1` = clear the active fault (one-shot) |
+| 536 | `1` = clear the active fault (one-shot); DSP faults are cleared only with DAAA18 or later |
 | 540 | CT calibration result, reported by the DSP |
 | 3000-3016 | time-of-use periods *(unconfirmed)* |
 | 5000-5008 | remote EMS control *(unconfirmed)* |
 | 6003-6032 | two factory identifier strings (ADBA06 widened them; they may read as `0xFFFF` after the update) |
 
-ADBA06 also accepts writes to 112 (a 0/1 flag passed to the DSP, meaning unknown), 6034 and 6037 (unknown)
+ADBA06 also accepts writes to 112 (a 0/1 flag passed to the DSP, which neither DAAA17 nor DAAA18 uses: no effect), 6034 and 6037 (unknown)
 and 10022-10026 (DSP test words: do not write). 114 and 10002-10005 are no longer writable.
 
 ### Cooling fans
